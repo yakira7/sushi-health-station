@@ -727,16 +727,24 @@ function rangeDates(){
   }
   return out;
 }
-function svgBar(data,{ref,red,unit,prefix=''}){
+function svgBar(data,{ref,red,unit,prefix='',ymax=null}){
   const W=640,H=260,padL=40,padB=34,padT=18,padR=10;
   const cw=W-padL-padR,ch=H-padT-padB;
-  const max=Math.max(ref||0,...data.map(d=>d.v||0),10)*1.15;
+  const max=ymax!=null?ymax:Math.max(ref||0,...data.map(d=>d.v||0),10)*1.15;
   const n=data.length,bw=Math.min(34,cw/n*0.62),step=cw/n;
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
   // 网格
-  for(let i=0;i<=4;i++){const y=padT+ch*i/4;const val=Math.round(max*(4-i)/4);
-    s+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#F5EADF" stroke-width="1"/>`;
-    s+=`<text x="${padL-6}" y="${y+4}" font-size="11" fill="#B8A190" text-anchor="end">${val}</text>`;}
+  if(ymax!=null){
+    // 整数刻度：每个整数画一根线，柱高与刻度 1:1 对齐（用于尿团图）
+    const gstep=ymax<=8?1:2;
+    for(let v=0;v<=ymax;v+=gstep){const y=padT+ch-ch*v/ymax;
+      s+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#F5EADF" stroke-width="1"/>`;
+      s+=`<text x="${padL-6}" y="${y+4}" font-size="11" fill="#B8A190" text-anchor="end">${v}</text>`;}
+  }else{
+    for(let i=0;i<=4;i++){const y=padT+ch*i/4;const val=Math.round(max*(4-i)/4);
+      s+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#F5EADF" stroke-width="1"/>`;
+      s+=`<text x="${padL-6}" y="${y+4}" font-size="11" fill="#B8A190" text-anchor="end">${val}</text>`;}
+  }
   const lblEvery=Math.ceil(n/8);
   data.forEach((d,i)=>{
     const x=padL+step*i+(step-bw)/2;
@@ -782,12 +790,13 @@ function renderStats(){
   // 水量图
   const wd=ds.map(d=>({l:lbl(d),v:records[d]?calcWater(records[d]):null}));
   $('#chartWater').innerHTML=svgBar(wd,{ref:160,unit:'ml',prefix:'w'});
-  // 尿团图
+  // 尿团图（Y 轴上限 = 展示区间内最大尿团数 + 1）
   const pd=ds.map(d=>({l:lbl(d),v:records[d]?Number(records[d].peeCount)||0:null}));
+  const peeMax=pd.reduce((m,d)=>d.v==null?m:Math.max(m,d.v),0);
   $('#chartPee').innerHTML=svgBar(pd,{red:(d,i,arr)=>{
     if(d.v==null)return false;
     for(let j=i-1;j>=0;j--){if(arr[j].v!=null)return arr[j].v>=2&&d.v<=arr[j].v*0.5;}
-    return false;},unit:'个',prefix:'p'});
+    return false;},unit:'个',prefix:'p',ymax:peeMax+1});
   // 汇总卡片
   const recs=ds.map(d=>[d,records[d]]).filter(x=>x[1]);
   const noDrink=recs.filter(([,r])=>r.water==='无主动饮水').length;
