@@ -3,3 +3,10 @@
 
 # macOS 系统文件
 .DS_Store
+
+# 环境变量 / 密钥（含空文件，避免误提交）
+.env
+.env.*
+
+# EdgeOne 部署缓存
+_deploy/.edgeone/

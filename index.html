@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<html lang="zh-CN" data-page-node-id="M5EFfDFjQ3lGTRMl6WYHRp">
+<head data-page-node-id="Janomrp8BMXsr0EhoWDiF0">
+<meta charset="UTF-8" data-page-node-id="tfLumWGcYxIR3dgPRmDLdZ">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-page-node-id="XSbtjCdTBeT1kWrrJ3BYYU">
+<meta name="apple-mobile-web-app-capable" content="yes" data-page-node-id="V7DqdrxNNEQnXBYKv9dMlZ">
   <title>Sushi情报站 🍣</title>
-  <link rel="icon" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
-  <meta name="apple-mobile-web-app-title" content="Sushi情报站">
+  <link rel="icon" href="icon.png" data-page-node-id="MY8OBcPkxgizISqmpA4ktX">
+  <link rel="apple-touch-icon" href="icon.png" data-page-node-id="Oi3niEAc3GwWDbJYQXiSB3">
+  <meta name="apple-mobile-web-app-title" content="Sushi情报站" data-page-node-id="jiO7AF8LIoMhedSH8wDOUJ">
 <style>
 :root{
   --orange:#F9A66C; --orange-deep:#F08A3C; --orange-light:#FFE8D6;
@@ -233,144 +233,144 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
 @keyframes barPop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
-<body>
-<div id="app">
+<body data-page-node-id="Es3mf223fsuGEe7I2zlMA1">
+<div id="app" data-page-node-id="qhwu7uNGnR3SG9FFRSX1G8">
 
   <!-- ============ Tab1 今日喵况 ============ -->
-  <section id="tab-today" class="tab-page active">
-    <div class="board">
-      <span class="deco" style="right:-4px;top:-6px;font-size:56px;">🐾</span>
-      <span class="deco" style="left:8px;bottom:2px;">🐟</span>
-      <div class="big">🍣 Sushi今天已经<br><span class="ageLine"><b id="ageText">-</b> 啦🎉</span></div>
-      <div class="sub" id="bdayLine">距离Sushi的生日还有 <b>-</b> 天🎂</div>
-      <div class="bday">和Sushi相伴的第 <b id="dayTogether">-</b> 天💕</div>
+  <section id="tab-today" class="tab-page active" data-page-node-id="qqnnpAHHFEGjGtzkJHd6Hy">
+    <div class="board" data-page-node-id="3OwIH5D1ZHBqarCREACyzO">
+      <span class="deco" style="right:-4px;top:-6px;font-size:56px;" data-page-node-id="Sn0NQ6LK1uylRqLXF3AnHr">🐾</span>
+      <span class="deco" style="left:8px;bottom:2px;" data-page-node-id="hrC0IDZbhyaDkf6zJvK8q3">🐟</span>
+      <div class="big" data-page-node-id="yauvZ0KrRCfva3CYyc67y8">🍣 Sushi今天已经<br data-page-node-id="AuzhAKesdQaIfsnzoKrVpg"><span class="ageLine" data-page-node-id="dbZOMFksdbh3aHrIltaEr2"><b id="ageText" data-page-node-id="tVulQyVyDzRpE1VxnCDf6s">-</b> 啦🎉</span></div>
+      <div class="sub" id="bdayLine" data-page-node-id="qipBktkDYltCBo0bh6RTHa">距离Sushi的生日还有 <b data-page-node-id="VzOe8Q3rHuwgdPX7Hli1k3">-</b> 天🎂</div>
+      <div class="bday" data-page-node-id="7GqsKbaHy3meNOkW4eDBbY">和Sushi相伴的第 <b id="dayTogether" data-page-node-id="fTTAg8glYJ8DfG64GCoS1B">-</b> 天💕</div>
     </div>
-    <div id="alertBox"></div>
-    <div id="todayFormWrap"></div>
-    <div class="actions">
-      <button class="btn-sub" id="btnCopyYest">📋 复制昨日记录</button>
-      <button class="btn-main" id="btnSaveToday">💾 保存今日档案</button>
+    <div id="alertBox" data-page-node-id="aUHrB81osHdzmaTtfGD0Dt"></div>
+    <div id="todayFormWrap" data-page-node-id="4Z8Xw2ThdWg5F8eUIoViUK"></div>
+    <div class="actions" data-page-node-id="arGOBjExbtOtDYvOvP7udd">
+      <button class="btn-sub" id="btnCopyYest" data-page-node-id="IhNfGTRnXGTYrBXXHodyUQ">📋 复制昨日记录</button>
+      <button class="btn-main" id="btnSaveToday" data-page-node-id="nQZU5uJrjncge9Z9VkGDC9">💾 保存今日档案</button>
     </div>
   </section>
 
   <!-- ============ Tab2 爪印日历 ============ -->
-  <section id="tab-calendar" class="tab-page">
-    <h2 class="pageTitle">🐾 爪印日历 <button class="fab-today" id="btnBackToday">回到今天</button></h2>
-    <div class="monthSummary" id="monthSummary"></div>
-    <div class="calWrap" id="calSwipe">
-      <div class="calHeadRow">
-        <button id="calPrev">‹</button>
-        <div class="mtitle" id="calTitle"></div>
-        <button id="calNext">›</button>
+  <section id="tab-calendar" class="tab-page" data-page-node-id="5nRIbFJvnoAlOgupGJmazS">
+    <h2 class="pageTitle" data-page-node-id="ZwJfYGVHEo74XpWQGW37DA">🐾 爪印日历 <button class="fab-today" id="btnBackToday" data-page-node-id="3CzgcekHgyDlyvB57J9JKF">回到今天</button></h2>
+    <div class="monthSummary" id="monthSummary" data-page-node-id="DsfmwmoLMbUI2syhE9Bj69"></div>
+    <div class="calWrap" id="calSwipe" data-page-node-id="P4kjLyqGBST1HRTvmlgTb3">
+      <div class="calHeadRow" data-page-node-id="NsE1qjr1OH7XgPPpurpJxE">
+        <button id="calPrev" data-page-node-id="5fs0c4DhKSM86llP3ChLDv">‹</button>
+        <div class="mtitle" id="calTitle" data-page-node-id="YnwLSCrt55YlsSkAQ3HTSp"></div>
+        <button id="calNext" data-page-node-id="fbNaS1kCVbhj2uEOpQtIBo">›</button>
       </div>
-      <div class="calGrid" id="calGrid"></div>
-      <div class="legend">
-        <span><i class="dot g" style="display:inline-block"></i>饮水达标</span>
-        <span><i class="dot y" style="display:inline-block"></i>无主动饮水</span>
-        <span><i class="dot r" style="display:inline-block"></i>有异常</span>
-        <span><i class="dot p" style="display:inline-block"></i>驱虫日</span>
+      <div class="calGrid" id="calGrid" data-page-node-id="4545axZqhgyhvfLUt1eVDU"></div>
+      <div class="legend" data-page-node-id="mZdCbIrKmHwGKIV2FlCTnV">
+        <span data-page-node-id="MCcMGgsUR7LuXVDcgHpL7i"><i class="dot g" style="display:inline-block" data-page-node-id="lbSD3ZA2H1fKClnm3TTRoT"></i>饮水达标</span>
+        <span data-page-node-id="qq4glASeJNWqDQ47iyAMSh"><i class="dot y" style="display:inline-block" data-page-node-id="fHlQegnFwCu2fjAGWUEQPY"></i>无主动饮水</span>
+        <span data-page-node-id="Qft6nUE83O6gJ4aihcBgVq"><i class="dot r" style="display:inline-block" data-page-node-id="3oTJ7pR1TcLaHklQTsDzwO"></i>有异常</span>
+        <span data-page-node-id="pGvPtbKL1XOlWfyhELi86w"><i class="dot p" style="display:inline-block" data-page-node-id="VWoUYp7L2RlRlHmWlN797U"></i>驱虫日</span>
       </div>
     </div>
-    <div id="calDetail"><div class="noRec">点一下上面的日期，看看Sushi那天的表现吧 🐱</div></div>
+    <div id="calDetail" data-page-node-id="bzGB0HR0kiy8hGV3OreLpc"><div class="noRec" data-page-node-id="WzhOtGl5EvMuH1PvK4fz9C">点一下上面的日期，看看Sushi那天的表现吧 🐱</div></div>
   </section>
 
   <!-- ============ Tab3 健康图鉴 ============ -->
-  <section id="tab-stats" class="tab-page">
-    <h2 class="pageTitle">📊 健康图鉴</h2>
-    <div class="rangeTabs" id="rangeTabs">
-      <div class="chip sel" data-r="7">近 7 天</div>
-      <div class="chip" data-r="30">近 30 天</div>
-      <div class="chip" data-r="tm">本月</div>
-      <div class="chip" data-r="lm">上月</div>
+  <section id="tab-stats" class="tab-page" data-page-node-id="gl6kvzsN9Y9Cax0eTc5GIN">
+    <h2 class="pageTitle" data-page-node-id="zsCmV7KPLpMAGOArlnC3S4">📊 健康图鉴</h2>
+    <div class="rangeTabs" id="rangeTabs" data-page-node-id="jdVaA3IXZ7WExt1x8H6Aiw">
+      <div class="chip sel" data-r="7" data-page-node-id="4F7Y3nsj6uegp06Dgn1sZk">近 7 天</div>
+      <div class="chip" data-r="30" data-page-node-id="FGHuAWyrBYUxA63HFcKJIU">近 30 天</div>
+      <div class="chip" data-r="tm" data-page-node-id="N1dkJx7gmaxTRVb4djCWuH">本月</div>
+      <div class="chip" data-r="lm" data-page-node-id="CEeWlzCOeVkQNzw7sP456h">上月</div>
     </div>
-    <div class="card chartCard">
-      <h3>💧 每日总摄水量</h3>
-      <div id="chartWater"></div>
-      <div class="hint">虚线是 160ml 推荐饮水线，越过它就是喝水小能手～ 点一下柱子还能看当天数值哦👆</div>
+    <div class="card chartCard" data-page-node-id="xGFcTH5Vr8tLQtEX3ooOmt">
+      <h3 data-page-node-id="9EuphWLpNsmrGhgmIxNON2">💧 每日总摄水量</h3>
+      <div id="chartWater" data-page-node-id="mIYMZ7dEZV2ENaH7g9zDkB"></div>
+      <div class="hint" data-page-node-id="SYnzDqDxxTGL0fDi3TNS78">虚线是 160ml 推荐饮水线，越过它就是喝水小能手～ 点一下柱子还能看当天数值哦👆</div>
     </div>
-    <div class="card chartCard">
-      <h3>🚽 每日尿团数量</h3>
-      <div id="chartPee"></div>
-      <div class="hint">红色柱柱表示比前一天少了一半以上，要留意哦。点一下柱子看当天尿团数👆</div>
+    <div class="card chartCard" data-page-node-id="sNv9NZALRz6DmzrCwW5N5g">
+      <h3 data-page-node-id="6rhKX9yG6qsUoDQT3GqtYb">🚽 每日尿团数量</h3>
+      <div id="chartPee" data-page-node-id="ijsSEBk14SXGTt68hkLPYE"></div>
+      <div class="hint" data-page-node-id="AqfjyrW8uHuIQ39GEOf17g">红色柱柱表示比前一天少了一半以上，要留意哦。点一下柱子看当天尿团数👆</div>
     </div>
-    <div class="statGrid" id="statGrid"></div>
-    <div class="card">
-      <h3>📋 异常事件小本本</h3>
-      <div class="chips" id="evFilter" style="margin-bottom:8px;">
-        <div class="chip sel" data-t="all">全部</div>
-        <div class="chip" data-t="泌尿类">泌尿类</div>
-        <div class="chip" data-t="消化类">消化类</div>
-        <div class="chip" data-t="精神类">精神类</div>
-        <div class="chip" data-t="其他">其他</div>
+    <div class="statGrid" id="statGrid" data-page-node-id="I453xmfSzcdQu0DoWAjIeW"></div>
+    <div class="card" data-page-node-id="vw80OZmnf7qAkOyktMO1hy">
+      <h3 data-page-node-id="dHqJbR46WQO65ZQairCSlE">📋 异常事件小本本</h3>
+      <div class="chips" id="evFilter" style="margin-bottom:8px;" data-page-node-id="drB7slwYK4F2N40KNWyzgn">
+        <div class="chip sel" data-t="all" data-page-node-id="izJh4PNvMHSk88mmH306Ye">全部</div>
+        <div class="chip" data-t="泌尿类" data-page-node-id="fwt6Mg6UkQiLiSYhi5PYZI">泌尿类</div>
+        <div class="chip" data-t="消化类" data-page-node-id="ma82A0YWeEq6B9VuS9LteA">消化类</div>
+        <div class="chip" data-t="精神类" data-page-node-id="6JE9YRHAEUhINyQsAa7k5D">精神类</div>
+        <div class="chip" data-t="其他" data-page-node-id="BeOg4yiAXR9T7Cuyx1chN5">其他</div>
       </div>
-      <div id="evList"></div>
+      <div id="evList" data-page-node-id="8k9zuoMBUrz0SnY5V6xHn4"></div>
     </div>
   </section>
 
   <!-- ============ Tab4 Sushi小卡 ============ -->
-  <section id="tab-card" class="tab-page">
-    <div class="idCard">
-      <span class="deco" style="left:6px;top:8px;">🐾</span>
-      <span class="deco" style="right:8px;top:40px;">🐟</span>
-      <span class="deco" style="right:20px;bottom:10px;font-size:26px;">🐱</span>
-      <div class="avatar" id="avatarBox">🍣<div class="camtip">点我换照片</div></div>
-      <input type="file" id="avatarFile" accept="image/*" hidden>
-      <div class="nm">Sushi</div>
-      <div style="font-size:12px;color:#B08A6E;margin-top:3px;">吃好睡好的快乐布偶一枚</div>
-      <div class="idGrid">
-        <div class="cell"><div class="k">🎂 生日</div><div class="v">2017 年 7 月 28 日</div></div>
-        <div class="cell"><div class="k">🐈 品种</div><div class="v">布偶</div></div>
-        <div class="cell"><div class="k">🎨 花色</div><div class="v">海豹双色</div></div>
-        <div class="cell"><div class="k">⚧ 性别</div><div class="v">公（已绝育）</div></div>
-        <div class="cell wide"><div class="k">💳 芯片号</div><div class="v">981000010241986-981-5</div></div>
+  <section id="tab-card" class="tab-page" data-page-node-id="PhbeQZ774MQlcCOZVDevpv">
+    <div class="idCard" data-page-node-id="xkeUj9fVKkUGlcYvM37HEb">
+      <span class="deco" style="left:6px;top:8px;" data-page-node-id="gEzzdwlNJP8DIxzgUxtsAx">🐾</span>
+      <span class="deco" style="right:8px;top:40px;" data-page-node-id="KBVBzA6LaACGBtgDNv5FLZ">🐟</span>
+      <span class="deco" style="right:20px;bottom:10px;font-size:26px;" data-page-node-id="M6yIalDFVr26DUDlcyN2XW">🐱</span>
+      <div class="avatar" id="avatarBox" data-page-node-id="pVmquUlgTiw9hEA3IERmSY">🍣<div class="camtip" data-page-node-id="NFQChvK5x3qcnksm84kHnT">点我换照片</div></div>
+      <input type="file" id="avatarFile" accept="image/*" hidden data-page-node-id="rteg1q4h83pGU6R1EFPeDq">
+      <div class="nm" data-page-node-id="8OjT7XAcdzAbnl5s0I0pmH">Sushi</div>
+      <div style="font-size:12px;color:#B08A6E;margin-top:3px;" data-page-node-id="Dwn49ezLCIDn716BhSfVUO">吃好睡好的快乐布偶一枚</div>
+      <div class="idGrid" data-page-node-id="o0uOFFVl76nKSL8XrNmvPF">
+        <div class="cell" data-page-node-id="STZTojQJcmW127g2zt92kW"><div class="k" data-page-node-id="oFQTcA7HdViWTTZ7aodMZZ">🎂 生日</div><div class="v" data-page-node-id="tieBSvTbKI4qN84B7ik9LZ">2017 年 7 月 28 日</div></div>
+        <div class="cell" data-page-node-id="oWHBdmPbr2RCqIEczUQG4H"><div class="k" data-page-node-id="EXfxZqQNM3DNoNZ4g23gGJ">🐈 品种</div><div class="v" data-page-node-id="o45kXBZ59DbSwBHALr8tV7">布偶</div></div>
+        <div class="cell" data-page-node-id="aaUYh4cX48g2v1MqWFWEb3"><div class="k" data-page-node-id="DgJC3aqQEfYkqB5dCu29IK">🎨 花色</div><div class="v" data-page-node-id="ELKF7XFqly4G4RiQpP5HKY">海豹双色</div></div>
+        <div class="cell" data-page-node-id="Yflrye24yr15NEZXYmgAvy"><div class="k" data-page-node-id="S5TJnHUStVWBaC6Gy7Fi5I">⚧ 性别</div><div class="v" data-page-node-id="Y0woUDmu7M8fCNCFd3GxfA">公（已绝育）</div></div>
+        <div class="cell wide" data-page-node-id="ixlpjNTqYV7IYWJjUgoiy0"><div class="k" data-page-node-id="MHnrpzlyTbEUbowaLGPuKG">💳 芯片号</div><div class="v" data-page-node-id="PgqG3G7fqkE9BToRbrhSem">981000010241986-981-5</div></div>
       </div>
     </div>
 
-    <div class="card">
-      <span class="deco" style="right:6px;top:6px;">🐾</span>
-      <h3>🩺 健康基线</h3>
-      <div class="kvRow" id="rowWeight"><span class="k">📊 近期体重</span><span class="v" id="lastWeight">还没有记录哦</span></div>
-      <div class="kvRow" id="rowExtDate"><span class="k">上次体外驱虫</span><span class="v" id="lastExt">还没有记录哦</span></div>
-      <div class="kvRow" id="rowIntDate"><span class="k">上次体内驱虫</span><span class="v" id="lastInt">还没有记录哦</span></div>
-      <div class="kvRow"><span class="k">体外驱虫周期</span><span class="row"><input class="miniIn" type="number" id="cycleExt" min="1"> <span class="unit">天</span></span></div>
-      <div class="kvRow"><span class="k">体内驱虫周期</span><span class="row"><input class="miniIn" type="number" id="cycleInt" min="1"> <span class="unit">天</span></span></div>
-      <div class="kvRow" style="flex-direction:column;align-items:stretch;"><span class="k">🍚 日常主食偏好</span><input class="tin" id="foodPref" placeholder="比如：渴望鸡肉干粮 + 巅峰主食罐"></div>
-      <div class="kvRow" style="flex-direction:column;align-items:stretch;"><span class="k">⚠️ 食物 / 药物过敏史</span><input class="tin" id="allergy" placeholder="没有的话就让这里空着吧～"></div>
+    <div class="card" data-page-node-id="vVbs1egZeto4YnNpE9J4uo">
+      <span class="deco" style="right:6px;top:6px;" data-page-node-id="WkOSYSxjBltkJ1fyN92rPY">🐾</span>
+      <h3 data-page-node-id="p9GDsXD7EhwcM6SA8YA5MW">🩺 健康基线</h3>
+      <div class="kvRow" id="rowWeight" data-page-node-id="FnbKBnXE2E1Cq9rQzJHYex"><span class="k" data-page-node-id="gBm94ekBwnmZX60MQfCSgF">📊 近期体重</span><span class="v" id="lastWeight" data-page-node-id="TFLsBwZHTL9Ul5ui5Z9zuW">还没有记录哦</span></div>
+      <div class="kvRow" id="rowExtDate" data-page-node-id="8ZbxxVfCZMP2vyOm0tCmMB"><span class="k" data-page-node-id="VRdim1wjLTQeDwFPVUkawE">上次体外驱虫</span><span class="v" id="lastExt" data-page-node-id="1tBjNpQOXCDanWSu2e9BJs">还没有记录哦</span></div>
+      <div class="kvRow" id="rowIntDate" data-page-node-id="AKiOjUetDMJpYBicMcqLif"><span class="k" data-page-node-id="n49qaGiZKbfo6rqMTaE17N">上次体内驱虫</span><span class="v" id="lastInt" data-page-node-id="XIRn68wJ28vlvmG3IrXbEM">还没有记录哦</span></div>
+      <div class="kvRow" data-page-node-id="s0vvUWYztYzlFQxxIiBfMc"><span class="k" data-page-node-id="sF5AmrYi8cpaSGtqL7FIgG">体外驱虫周期</span><span class="row" data-page-node-id="b32DKDQskSSTk6n9Dkqtsk"><input class="miniIn" type="number" id="cycleExt" min="1" data-page-node-id="GELUL5uYvOeH47uaopuwCu"> <span class="unit" data-page-node-id="SqBRzbCPd4wx15pwXtbuU5">天</span></span></div>
+      <div class="kvRow" data-page-node-id="TH3xJcxUXBabyjgBTpea1P"><span class="k" data-page-node-id="IZwyAyEMjSFrt9WSKF9rxZ">体内驱虫周期</span><span class="row" data-page-node-id="iMo931AtTBswti6EPwuOSK"><input class="miniIn" type="number" id="cycleInt" min="1" data-page-node-id="XdkcSfOwGt7iuXKIDoQEsJ"> <span class="unit" data-page-node-id="MbZwn2XmVLrYfXZeE2Hc0S">天</span></span></div>
+      <div class="kvRow" style="flex-direction:column;align-items:stretch;" data-page-node-id="BkzA2Deie1Oraqbqx7H0Nx"><span class="k" data-page-node-id="bZ6SsHFO7JARqdXAWCvpet">🍚 日常主食偏好</span><input class="tin" id="foodPref" placeholder="比如：渴望鸡肉干粮 + 巅峰主食罐" data-page-node-id="AHYBWcvXQJUPZzj3IEeGV9"></div>
+      <div class="kvRow" style="flex-direction:column;align-items:stretch;" data-page-node-id="KnwyHHtx9kj8NnjVlezFoU"><span class="k" data-page-node-id="0Ch67qvuX5oq4nuUdWsECW">⚠️ 食物 / 药物过敏史</span><input class="tin" id="allergy" placeholder="没有的话就让这里空着吧～" data-page-node-id="1KKGwpyFGGKPCue4lilMjE"></div>
     </div>
 
-    <div class="card">
-      <span class="deco" style="right:6px;bottom:6px;">🐟</span>
-      <h3>💉 医疗备忘</h3>
-      <div class="kvRow" style="flex-direction:column;align-items:stretch;"><span class="k">🏥 既往病史 / 手术史</span><input class="tin" id="history" placeholder="比如：2024 年牙结石手术、2025 年急性肠炎等"></div>
-      <div class="k" style="font-size:13px;margin-bottom:8px;">疫苗接种记录（只记日期就好）</div>
-      <div id="vacList"></div>
-      <button class="addBtn" id="btnAddVac">＋ 添加一次接种日期</button>
-      <div class="kvRow" style="margin-top:10px;"><span class="k">上次体检时间</span><input class="miniIn dateIn" type="date" id="checkupDate"></div>
-      <div class="kvRow" style="flex-direction:column;align-items:stretch;"><span class="k">体检结果</span><textarea class="tin" id="checkupResult" placeholder="把医生说的话记在这里～"></textarea></div>
+    <div class="card" data-page-node-id="HU6PrE8aQjVoFCL1H0ToZB">
+      <span class="deco" style="right:6px;bottom:6px;" data-page-node-id="jQGrKhEM21SKfUAMCMJgfI">🐟</span>
+      <h3 data-page-node-id="1s8Dy1Pnl09anK9V4nJmPB">💉 医疗备忘</h3>
+      <div class="kvRow" style="flex-direction:column;align-items:stretch;" data-page-node-id="ewES7w8kKrPYR6Ib2JA5qM"><span class="k" data-page-node-id="jqqtK3cAuCfCP4nNMZPH7g">🏥 既往病史 / 手术史</span><input class="tin" id="history" placeholder="比如：2024 年牙结石手术、2025 年急性肠炎等" data-page-node-id="1AwGU2K0hdzjmxonFcmGzG"></div>
+      <div class="k" style="font-size:13px;margin-bottom:8px;" data-page-node-id="M0NosoD1T2HFQdnHzGqWs9">疫苗接种记录（只记日期就好）</div>
+      <div id="vacList" data-page-node-id="qFF2ZN6Y3Ey1nyPx1JNMVP"></div>
+      <button class="addBtn" id="btnAddVac" data-page-node-id="gTSVZILG7TWYJgcwVlAraN">＋ 添加一次接种日期</button>
+      <div class="kvRow" style="margin-top:10px;" data-page-node-id="oDDdxiOWFJjYAXjyMfua5D"><span class="k" data-page-node-id="dBAF7NCiZmbyaBj9vUcN8w">上次体检时间</span><input class="miniIn dateIn" type="date" id="checkupDate" data-page-node-id="SpbJCsoVa0EerrXXd5WZZR"></div>
+      <div class="kvRow" style="flex-direction:column;align-items:stretch;" data-page-node-id="brVeZicHaCN4BgqJlZm3MI"><span class="k" data-page-node-id="G2QnOAFdxDvVRz5U5WraW8">体检结果</span><textarea class="tin" id="checkupResult" placeholder="把医生说的话记在这里～"></textarea></div>
     </div>
 
-    <div class="card">
-      <h3>🗃️ 数据小仓库</h3>
-      <div class="dataBtns">
-        <button class="exp" id="btnExport">📤 导出 CSV 备份</button>
-        <button class="imp" id="btnImport">📥 导入 CSV 恢复</button>
+    <div class="card" data-page-node-id="DJvxPdI3HmbOdqFgGo3lA3">
+      <h3 data-page-node-id="sQ6qRbR2qZPkkH0naeWZMH">🗃️ 数据小仓库</h3>
+      <div class="dataBtns" data-page-node-id="iLavDGUQtEUDdwwLheBCcA">
+        <button class="exp" id="btnExport" data-page-node-id="nxAwMRU8cF0yAivlGoL8VQ">📤 导出 CSV 备份</button>
+        <button class="imp" id="btnImport" data-page-node-id="WASTDUcvKagx3gqtWMV9Wo">📥 导入 CSV 恢复</button>
       </div>
-      <input type="file" id="csvFile" accept=".csv" hidden>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#9a8c7e;margin-top:8px;cursor:pointer;"><input type="checkbox" id="importClear" style="width:16px;height:16px;accent-color:#F9A66C;cursor:pointer;"> 导入前先清空旧数据（覆盖式导入）</label>
-      <div class="hint">所有数据都乖乖待在这台设备里，记得定期备份哦～</div>
+      <input type="file" id="csvFile" accept=".csv" hidden data-page-node-id="peCrHrxHRBN5qYa6DwDSfj">
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#9a8c7e;margin-top:8px;cursor:pointer;" data-page-node-id="9vVs57ZdYEBQrkENr3EGDr"><input type="checkbox" id="importClear" style="width:16px;height:16px;accent-color:#F9A66C;cursor:pointer;" data-page-node-id="YJDdpufW3VIPC8u7quVeZB"> 导入前先清空旧数据（覆盖式导入）</label>
+      <div class="hint" data-page-node-id="1pII8jwdNrk8Gi18JzxtlG">所有数据都乖乖待在这台设备里，记得定期备份哦～</div>
     </div>
 
-    <div class="footNote">🐾 Sushi只管吃睡撒娇，健康快乐就好。🐾</div>
+    <div class="footNote" data-page-node-id="9aeCO5NoiNkLQE8j6Ibtz3">🐾 Sushi只管吃睡撒娇，健康快乐就好。🐾</div>
   </section>
 </div>
 
-<nav id="tabbar">
-  <button class="on" data-tab="tab-today"><span class="ico">🐱</span>今日喵况</button>
-  <button data-tab="tab-calendar"><span class="ico">🐾</span>爪印日历</button>
-  <button data-tab="tab-stats"><span class="ico">📊</span>健康图鉴</button>
-  <button data-tab="tab-card"><span class="ico">🍣</span>Sushi小卡</button>
+<nav id="tabbar" data-page-node-id="tkjeVqo14AEup3DdstJtEz">
+  <button class="on" data-tab="tab-today" data-page-node-id="8EWbW92NjdJPk1WUH8HstA"><span class="ico" data-page-node-id="wYZc6SaMKdptG32cNlzETI">🐱</span>今日喵况</button>
+  <button data-tab="tab-calendar" data-page-node-id="TuWVogEDXAARu8Akb3LDZk"><span class="ico" data-page-node-id="3qfthmuY5gcQ87aWvDG8JH">🐾</span>爪印日历</button>
+  <button data-tab="tab-stats" data-page-node-id="BoVDeEXD8ETdZgpi5bdZss"><span class="ico" data-page-node-id="CItRyXrZ2AnIEwKwF7RWmF">📊</span>健康图鉴</button>
+  <button data-tab="tab-card" data-page-node-id="CRtVU4GWcbD4zCMGfm4Our"><span class="ico" data-page-node-id="YCKP3TLTczwgIwyykhu1p7">🍣</span>Sushi小卡</button>
 </nav>
-<div id="toast"></div>
+<div id="toast" data-page-node-id="YbMXzooaBANn6wlZy0ZzTt"></div>
 
 <script>
 /* ================= 基础工具 ================= */
@@ -395,7 +395,7 @@ const saveProfile=()=>localStorage.setItem(PRO_KEY,JSON.stringify(profile));
 const OPT={
   appetite:[['食欲正常','😋'],['少量进食','🥄'],['拒食','🙅'],['暴饮暴食','🍖']],
   foods:[['加水湿粮',60],['加水汤包',56],['猫条',10],['干粮',0],['冻干',0]],
-  water:[['正常饮水',80,'💧'],['饮水偏少',30,'🥤'],['无主动饮水',0,'😿']],
+  water:[['正常饮水',80,'💧'],['饮水偏少',30,'🥤'],['无主动饮水',0,'😿'],['哐哐喝',120,'💦']],
   peeTags:['尿团偏小','血尿','频繁蹲猫砂盆'],
   poop:[['干硬成型','🪨'],['正常成型','👌'],['软便','😟'],['明显毛团','🧶'],['水样腹泻','🚨'],['无排便','⭕']],
   supp:[['鱼油','🐟'],['益生菌','🦠'],['化毛片','🌿'],['处方药','💊'],['保健品','✨'],['体外驱虫','🛡️'],['体内驱虫','🪱']],
