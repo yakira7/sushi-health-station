@@ -570,48 +570,71 @@ function oldCalcWater(r){
   w+=Number(r.extraWater)||0;
   return w;
 }
-function daySummary(date){
+function metaPresent(date){
+  const m=dayMeta[date];
+  return !!(m && (m.note||m.weight||m.mood||m.appetite||(m.supp||[]).length||m.suppNote));
+}
+function csvSummary(rec){
+  return {
+    source:'csv', water:oldCalcWater(rec), kcalMin:null, kcalMax:null,
+    pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, drinkSecMl:0, drinkPresetMl:0, fedMl:Number(rec.extraWater)||0, drinkPresets:[],
+    foods:rec.foods||[], appetite:rec.appetite||'', mood:rec.mood||'', supp:rec.supp||[],
+    weight:rec.weight||'', foodNote:rec.foodNote||'', abNote:rec.abNote||'', peeNote:rec.peeNote||'',
+    poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0, suppNote:rec.suppNote||''
+  };
+}
+function eventSummary(date){
   const ev=eventsOn(date);
   const meta=metaOn(date);
+  let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,drinkMl=0,drinkSecMl=0,drinkPresetMl=0,fedMl=0,drinkPresets=[],foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
+  ev.forEach(e=>{
+    if(e.kind==='food'){
+      water+=Number(e.waterMl)||0;
+      if(e.kcalMin!=null){kcalMin+=e.kcalMin;kcalMax+=e.kcalMax;kcalKnown=true;}
+      foods.push(e.food+(e.grams?` ${e.grams}g`:''));
+    }else if(e.kind==='drink'){
+      water+=Number(e.waterMl)||0; drinkSec+=Number(e.seconds)||0; drinkMl+=Number(e.waterMl)||0;
+      if(e.preset){drinkPresets.push(e.preset); drinkPresetMl+=Number(e.waterMl)||0;}
+      else drinkSecMl+=Number(e.waterMl)||0;
+    }else if(e.kind==='fed'){
+      water+=Number(e.waterMl)||0; fedMl+=Number(e.waterMl)||0;
+    }else if(e.kind==='pee'){
+      pee+=Number(e.count)||0; if(e.note)peeNote+=(peeNote?'、':'')+e.note;
+    }else if(e.kind==='poop'){
+      poop+=Number(e.count)||0; if(e.poopType)poopType=e.poopType; if(e.note)poopNote+=(poopNote?'、':'')+e.note;
+    }else if(e.kind==='note' && e.note){
+      notes.push(e.note); ab+=(ab?'；':'')+e.note;
+    }
+  });
+  if(meta.note)notes.push(meta.note);
+  return {
+    source:'events', water:round1(water), kcalMin:kcalKnown?round1(kcalMin):null, kcalMax:kcalKnown?round1(kcalMax):null,
+    pee, poop, drinkSec, drinkMl:round1(drinkMl), drinkSecMl:round1(drinkSecMl), drinkPresetMl:round1(drinkPresetMl), fedMl:round1(fedMl), drinkPresets, foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
+    weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote, suppNote:meta.suppNote||'',
+    waterLabel: drinkMl>0?(drinkPresets.length===1&&drinkSec===0?drinkPresets[0]:'正常饮水'):'无主动饮水', extraWater: round1(drinkMl+fedMl+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
+  };
+}
+function mergeSummary(csv, live){
+  const csvVoluntary=csv.waterLabel && csv.waterLabel!=='无主动饮水';
+  return {
+    source:'mixed', water:round1(csv.water+live.water), kcalMin:live.kcalMin, kcalMax:live.kcalMax,
+    pee:csv.pee+live.pee, poop:csv.poop+live.poop, drinkSec:live.drinkSec, drinkMl:live.drinkMl, drinkSecMl:live.drinkSecMl, drinkPresetMl:live.drinkPresetMl,
+    fedMl:live.fedMl, drinkPresets:live.drinkPresets, foods:[...(csv.foods||[]), ...(live.foods||[])],
+    appetite:live.appetite||csv.appetite, mood:live.mood||csv.mood, supp:[...new Set([...(csv.supp||[]), ...(live.supp||[])])],
+    weight:live.weight||csv.weight, foodNote:[csv.foodNote, live.foodNote].filter(Boolean).join('、'),
+    abNote:[csv.abNote, live.abNote].filter(Boolean).join('；'), peeNote:[csv.peeNote, live.peeNote].filter(Boolean).join('、'),
+    poopType:live.poopType||csv.poopType, poopNote:[csv.poopNote, live.poopNote].filter(Boolean).join('、'),
+    suppNote:live.suppNote||csv.suppNote, csvWaterLabel:csv.waterLabel, csvVoluntary,
+    waterLabel: live.drinkMl>0 ? live.waterLabel : (csv.waterLabel||'无主动饮水'),
+    extraWater: round1((Number(csv.extraWater)||0)+(Number(live.extraWater)||0))
+  };
+}
+function daySummary(date){
   const rec=records[date];
-  if(ev.length || hasEvents(date)){
-    let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,drinkMl=0,drinkSecMl=0,drinkPresetMl=0,fedMl=0,drinkPresets=[],foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
-    ev.forEach(e=>{
-      if(e.kind==='food'){
-        water+=Number(e.waterMl)||0;
-        if(e.kcalMin!=null){kcalMin+=e.kcalMin;kcalMax+=e.kcalMax;kcalKnown=true;}
-        foods.push(e.food+(e.grams?` ${e.grams}g`:''));
-      }else if(e.kind==='drink'){
-        water+=Number(e.waterMl)||0; drinkSec+=Number(e.seconds)||0; drinkMl+=Number(e.waterMl)||0;
-        if(e.preset){drinkPresets.push(e.preset); drinkPresetMl+=Number(e.waterMl)||0;}
-        else drinkSecMl+=Number(e.waterMl)||0;
-      }else if(e.kind==='fed'){
-        water+=Number(e.waterMl)||0; fedMl+=Number(e.waterMl)||0;
-      }else if(e.kind==='pee'){
-        pee+=Number(e.count)||0; if(e.note)peeNote+=(peeNote?'、':'')+e.note;
-      }else if(e.kind==='poop'){
-        poop+=Number(e.count)||0; if(e.poopType)poopType=e.poopType; if(e.note)poopNote+=(poopNote?'、':'')+e.note;
-      }else if(e.kind==='note' && e.note){
-        notes.push(e.note); ab+=(ab?'；':'')+e.note;
-      }
-    });
-    if(meta.note)notes.push(meta.note);
-    return {
-      source:'events', water:round1(water), kcalMin:kcalKnown?round1(kcalMin):null, kcalMax:kcalKnown?round1(kcalMax):null,
-      pee, poop, drinkSec, drinkMl:round1(drinkMl), drinkSecMl:round1(drinkSecMl), drinkPresetMl:round1(drinkPresetMl), fedMl:round1(fedMl), drinkPresets, foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
-      weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote, suppNote:meta.suppNote||'',
-      waterLabel: drinkMl>0?(drinkPresets.length===1&&drinkSec===0?drinkPresets[0]:'正常饮水'):'无主动饮水', extraWater: round1(drinkMl+fedMl+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
-    };
-  }
-  if(rec){
-    return {
-      source:'csv', water:oldCalcWater(rec), kcalMin:null, kcalMax:null,
-      pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, drinkSecMl:0, drinkPresetMl:0, fedMl:Number(rec.extraWater)||0, drinkPresets:[],
-      foods:rec.foods||[], appetite:rec.appetite||'', mood:rec.mood||'', supp:rec.supp||[],
-      weight:rec.weight||'', foodNote:rec.foodNote||'', abNote:rec.abNote||'', peeNote:rec.peeNote||'',
-      poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0, suppNote:rec.suppNote||''
-    };
-  }
+  const live=eventsOn(date).length>0 || metaPresent(date);
+  if(rec && live) return mergeSummary(csvSummary(rec), eventSummary(date));
+  if(live) return eventSummary(date);
+  if(rec) return csvSummary(rec);
   return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,drinkSecMl:0,drinkPresetMl:0,fedMl:0,drinkPresets:[],foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0,suppNote:''};
 }
 function drinkSplitText(sum){
@@ -619,6 +642,7 @@ function drinkSplitText(sum){
   if(sum.source==='csv') return `旧档案：${sum.waterLabel||'未记主动饮水'}${sum.extraWater?` · 额外 ${sum.extraWater} ml`:''}`;
   let own='今天没有自己喝水';
   if(sum.drinkMl>0) own=`自己喝水 ${sum.drinkMl} ml`;
+  else if(sum.source==='mixed' && sum.csvVoluntary) own=`旧档案：${sum.csvWaterLabel||'自己喝过水'}`;
   else if((sum.drinkPresets||[]).includes('无主动饮水')) own='今天没有自己喝水';
   const fed=sum.fedMl>0?`喂水 ${sum.fedMl} ml`:'没有喂水';
   return `${own} ｜ ${fed}`;
@@ -1021,6 +1045,7 @@ function dayFlags(date){
   if(sum.water>=WATER_GOAL)h+='<i class="dot g"></i>';
   if(sum.source==='csv' && sum.waterLabel==='无主动饮水')h+='<i class="dot y"></i>';
   if(sum.source==='events' && !(sum.drinkMl>0))h+='<i class="dot y"></i>';
+  if(sum.source==='mixed' && !sum.csvVoluntary && !(sum.drinkMl>0))h+='<i class="dot y"></i>';
   if(dayIsAbnormal(sum))h+='<i class="dot r"></i>';
   if((sum.supp||[]).some(s=>s==='体外驱虫'||s==='体内驱虫'))h+='<i class="dot p"></i>';
   return h;
@@ -1162,7 +1187,11 @@ function renderStats(){
     for(let j=i-1;j>=0;j--){if(arr[j].v!=null)return arr[j].v>=2&&d.v<=arr[j].v*0.5;}
     return false;},unit:'个',prefix:'p',ymax:peeMax+1});
   const recs=ds.map(d=>[d,daySummary(d)]).filter(x=>x[1].source!=='empty');
-  const noDrink=recs.filter(([,s])=>s.source==='csv'?s.waterLabel==='无主动饮水':!(s.drinkMl>0)).length;
+  const noDrink=recs.filter(([,s])=>{
+    if(s.source==='csv') return s.waterLabel==='无主动饮水';
+    if(s.source==='mixed') return !s.csvVoluntary && !(s.drinkMl>0);
+    return !(s.drinkMl>0);
+  }).length;
   const badPoop=recs.filter(([,s])=>POOP_BAD.includes(s.poopType)).length;
   const extR=recs.filter(([,s])=>(s.supp||[]).includes('体外驱虫')).map(([d])=>d);
   const intR=recs.filter(([,s])=>(s.supp||[]).includes('体内驱虫')).map(([d])=>d);
@@ -1252,18 +1281,29 @@ $('#avatarFile').addEventListener('change',e=>{
 /* CSV */
 const CSV_HEAD=['日期','进食情况','进食选项','进食备注','饮水情况','额外饮水ml','当日总摄水量ml','尿团个数','尿团备注','便便次数','便便性状','便便备注','补充剂','补充剂备注','精神状态','异常事件','体重kg'];
 const q=s=>{s=String(s??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+function legacyFoodMl(foods){
+  return (foods||[]).reduce((s,f)=>s+(OLD_FOOD_ML[f]||0),0);
+}
 function exportRow(d){
   const sum=daySummary(d);
-  if(sum.source==='csv' && records[d] && !eventsOn(d).length){
+  if(sum.source==='csv' && records[d] && !eventsOn(d).length && !metaPresent(d)){
     const r=records[d];
     return [d,r.appetite,(r.foods||[]).join('|'),r.foodNote,r.water,r.extraWater,oldCalcWater(r),r.peeCount,r.peeNote,r.poopCount,r.poopType,r.poopNote,(r.supp||[]).join('|'),r.suppNote,r.mood,r.abNote,r.weight];
   }
   const foods=[];
+  (sum.foods||[]).forEach(name=>{
+    const key=Object.keys(FOOD).find(k=>FOOD[k].name===name || name.startsWith(FOOD[k].name+' '));
+    const legacy=key?FOOD[key].legacy:name;
+    if(legacy && !foods.includes(legacy) && OLD_FOOD_ML[legacy]!=null) foods.push(legacy);
+    else if(OLD_FOOD_ML[name]!=null && !foods.includes(name)) foods.push(name);
+  });
   eventsOn(d).filter(e=>e.kind==='food').forEach(e=>{
     const legacy=(FOOD[e.foodKey]||{}).legacy || e.food;
     if(!foods.includes(legacy))foods.push(legacy);
   });
-  return [d,sum.appetite,foods.join('|'),sum.foodNote,sum.waterLabel,sum.extraWater,sum.water,sum.pee,sum.peeNote,sum.poop,sum.poopType,sum.poopNote,(sum.supp||[]).join('|'),sum.suppNote||'',sum.mood,sum.abNote,sum.weight];
+  const label=sum.waterLabel||'无主动饮水';
+  const extra=round1(sum.water - legacyFoodMl(foods) - (OLD_WATER_ML[label]||0));
+  return [d,sum.appetite,foods.join('|'),sum.foodNote,label,extra,sum.water,sum.pee,sum.peeNote,sum.poop,sum.poopType,sum.poopNote,(sum.supp||[]).join('|'),sum.suppNote||'',sum.mood,sum.abNote,sum.weight];
 }
 $('#btnExport').addEventListener('click',()=>{
   const rows=[CSV_HEAD.join(',')];
@@ -1295,7 +1335,13 @@ function parseCSV(text){
   return rows;
 }
 function importCSVText(text, clear){
-  if(clear){records={};}
+  if(clear){
+    records={};
+    events=[];
+    dayMeta={};
+    saveEvents();
+    saveMeta();
+  }
   const rows=parseCSV(text);
   if(!rows.length||rows[0][0]!=='日期')throw new Error('格式不对');
   let n=0;
