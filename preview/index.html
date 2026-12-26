@@ -817,6 +817,7 @@ function addEvent(ev){addEvents([ev]);}
 function setDaySupp(date, names, {bedtimeFlag=bedtime}={}){
   const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''}, dayMeta[date]||{});
   m.supp=[...names];
+  if(!names.length) m.suppNote='';
   dayMeta[date]=m;
   saveMeta();
   const old=events.filter(e=>e.date===date && e.kind==='supp');
@@ -1347,6 +1348,7 @@ function importCSVText(text, clear){
   let n=0;
   rows.slice(1).forEach(c=>{
     if(!/^\d{4}-\d{2}-\d{2}$/.test(c[0]))return;
+    if(!clear && eventsOn(c[0]).length) return;
     const r=blankRec();
     r.appetite=c[1]||'';r.foods=(c[2]||'').split('|').filter(Boolean);r.foodNote=c[3]||'';
     r.water=c[4]||'';r.extraWater=Number(c[5])||0;
