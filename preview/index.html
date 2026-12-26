@@ -575,7 +575,7 @@ function daySummary(date){
   const meta=metaOn(date);
   const rec=records[date];
   if(ev.length || hasEvents(date)){
-    let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,drinkMl=0,fedMl=0,drinkPresets=[],foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
+    let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,drinkMl=0,drinkSecMl=0,drinkPresetMl=0,fedMl=0,drinkPresets=[],foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
     ev.forEach(e=>{
       if(e.kind==='food'){
         water+=Number(e.waterMl)||0;
@@ -583,7 +583,8 @@ function daySummary(date){
         foods.push(e.food+(e.grams?` ${e.grams}g`:''));
       }else if(e.kind==='drink'){
         water+=Number(e.waterMl)||0; drinkSec+=Number(e.seconds)||0; drinkMl+=Number(e.waterMl)||0;
-        if(e.preset)drinkPresets.push(e.preset);
+        if(e.preset){drinkPresets.push(e.preset); drinkPresetMl+=Number(e.waterMl)||0;}
+        else drinkSecMl+=Number(e.waterMl)||0;
       }else if(e.kind==='fed'){
         water+=Number(e.waterMl)||0; fedMl+=Number(e.waterMl)||0;
       }else if(e.kind==='pee'){
@@ -597,7 +598,7 @@ function daySummary(date){
     if(meta.note)notes.push(meta.note);
     return {
       source:'events', water:round1(water), kcalMin:kcalKnown?round1(kcalMin):null, kcalMax:kcalKnown?round1(kcalMax):null,
-      pee, poop, drinkSec, drinkMl:round1(drinkMl), fedMl:round1(fedMl), drinkPresets, foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
+      pee, poop, drinkSec, drinkMl:round1(drinkMl), drinkSecMl:round1(drinkSecMl), drinkPresetMl:round1(drinkPresetMl), fedMl:round1(fedMl), drinkPresets, foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
       weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote, suppNote:meta.suppNote||'',
       waterLabel: drinkMl>0?(drinkPresets.length===1&&drinkSec===0?drinkPresets[0]:'正常饮水'):'无主动饮水', extraWater: round1(drinkMl+fedMl+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
     };
@@ -605,19 +606,20 @@ function daySummary(date){
   if(rec){
     return {
       source:'csv', water:oldCalcWater(rec), kcalMin:null, kcalMax:null,
-      pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, fedMl:Number(rec.extraWater)||0, drinkPresets:[],
+      pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, drinkSecMl:0, drinkPresetMl:0, fedMl:Number(rec.extraWater)||0, drinkPresets:[],
       foods:rec.foods||[], appetite:rec.appetite||'', mood:rec.mood||'', supp:rec.supp||[],
       weight:rec.weight||'', foodNote:rec.foodNote||'', abNote:rec.abNote||'', peeNote:rec.peeNote||'',
       poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0, suppNote:rec.suppNote||''
     };
   }
-  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,fedMl:0,drinkPresets:[],foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0,suppNote:''};
+  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,drinkSecMl:0,drinkPresetMl:0,fedMl:0,drinkPresets:[],foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0,suppNote:''};
 }
 function drinkSplitText(sum){
   if(!sum || sum.source==='empty') return '还没有喝水记录';
   if(sum.source==='csv') return `旧档案：${sum.waterLabel||'未记主动饮水'}${sum.extraWater?` · 额外 ${sum.extraWater} ml`:''}`;
   let own='今天没有自己喝水';
-  if(sum.drinkMl>0 && sum.drinkSec>0) own=`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkMl} ml`;
+  if(sum.drinkSec>0 && sum.drinkPresetMl>0) own=`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkSecMl} ml，选项约 ${sum.drinkPresetMl} ml`;
+  else if(sum.drinkMl>0 && sum.drinkSec>0) own=`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkMl} ml`;
   else if(sum.drinkMl>0) own=`自己喝水 约 ${sum.drinkMl} ml${sum.waterLabel&&sum.waterLabel!=='正常饮水'?' · '+sum.waterLabel:''}`;
   else if((sum.drinkPresets||[]).includes('无主动饮水')) own='今天没有自己喝水';
   const fed=sum.fedMl>0?`喂水 ${sum.fedMl} ml`:'没有喂水';
