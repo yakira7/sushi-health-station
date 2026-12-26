@@ -116,6 +116,11 @@ textarea.tin{resize:none;min-height:64px;}
 .miniStats .cell{background:#FFFDFA;border:1.5px solid #F3E2D3;border-radius:12px;padding:8px 6px;text-align:center;}
 .miniStats .k{font-size:11px;color:var(--text-light);}
 .miniStats .v{font-size:16px;font-weight:800;margin-top:2px;}
+.drinkSplit{margin-top:8px;font-size:12.5px;color:#3E6E8C;line-height:1.55;}
+.sheetBlock{margin-top:12px;padding:12px;border-radius:14px;background:#F7FBFE;border:1.5px solid #D7EAF5;}
+.sheetBlock.fed{background:#FFF8F1;border-color:#F3E2D3;}
+.sheetBlock h4{font-size:14px;margin-bottom:8px;}
+.wrapLabel{font-size:12.5px;color:var(--text-light);margin:12px 0 6px;font-weight:700;}
 
 .dateBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .dateBar input[type=date]{
@@ -174,6 +179,8 @@ textarea.tin{resize:none;min-height:64px;}
 }
 .btn-main:active,.btn-sub:active{transform:scale(.95);}
 .actions{display:flex;gap:11px;margin-top:4px;}
+.actions .btn-main{width:auto;flex:1.6;}
+.actions .btn-sub{white-space:nowrap;min-width:76px;}
 
 #toast{
   position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);
@@ -322,21 +329,21 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
         <div class="cell"><div class="k">尿团</div><div class="v" id="dayPee">0</div></div>
         <div class="cell"><div class="k">便便</div><div class="v" id="dayPoop">0</div></div>
       </div>
-      <div class="hint">饮水目标 200 ml。主动喝水按每秒 0.4 ml 估算。蓉喵默认一碗约 72 ml 水、36–48 kcal。</div>
+      <div class="drinkSplit" id="dayDrinkSplit">还没有喝水记录</div>
+      <div class="hint">饮水目标 200 ml。自己喝水按每秒 0.4 ml 估算，喂水按 ml 另记。湿粮默认一碗约 72 ml 水、36–48 kcal。</div>
     </div>
 
     <div class="card">
       <span class="deco" style="right:4px;bottom:2px;">✍️</span>
       <h3>随手记一笔</h3>
       <div class="quickGrid">
-        <button class="quickBtn" data-quick="rongmiao"><span class="t">🍚 一碗蓉喵</span><span class="s">60 g · 加水 20 ml · 约 72 ml 水</span></button>
+        <button class="quickBtn" data-quick="rongmiao"><span class="t">🍚 湿粮</span><span class="s">默认 60 g · 加水 20 ml · 约 72 ml 水</span></button>
         <button class="quickBtn" data-quick="dry"><span class="t">🥣 干粮</span><span class="s">默认 20 g · 约 3.5–4 kcal/g</span></button>
         <button class="quickBtn" data-quick="tiao"><span class="t">🍡 猫条</span><span class="s">15 g · 约 12 ml 水 · 9–12 kcal</span></button>
-        <button class="quickBtn" data-quick="e76"><span class="t">🥫 E76 汤罐</span><span class="s">65 g · 水分 ≤92% · 偶尔吃</span></button>
-        <button class="quickBtn blue" data-quick="drink"><span class="t">💧 自己喝水</span><span class="s">记下总秒数，晚点补也可以</span></button>
+        <button class="quickBtn" data-quick="e76"><span class="t">🥫 汤包</span><span class="s">65 g · 水分 ≤92% · 偶尔吃</span></button>
+        <button class="quickBtn blue" data-quick="drink"><span class="t">💧 喝水</span><span class="s">自己喝按秒，喂水按 ml</span></button>
         <button class="quickBtn pink" data-quick="pee"><span class="t">🚽 尿了</span><span class="s">点一次加一团，也可改次数</span></button>
         <button class="quickBtn green" data-quick="poop"><span class="t">💩 便便</span><span class="s">次数和性状，选填备注</span></button>
-        <button class="quickBtn" data-quick="note"><span class="t">📝 其他</span><span class="s">补给、心情、体重、异常</span></button>
       </div>
     </div>
 
@@ -345,15 +352,19 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
       <div id="eventList"></div>
     </div>
 
-    <details class="card fold">
+    <details class="card fold" id="wrapUp">
       <summary>🌙 这一天的收尾（选填）</summary>
-      <div class="hint">食欲、心情这些可以晚上再补，不挡随手记账。</div>
-      <div class="chips" id="appetiteChips" style="margin-top:10px;"></div>
-      <div class="chips" id="moodChips" style="margin-top:10px;"></div>
-      <div class="chips" id="suppChips" style="margin-top:10px;"></div>
-      <input class="tin" id="dayNote" placeholder="这一天还想补一句的话，写在这里">
-      <div class="row" style="margin-top:11px;">
-        <span style="font-size:13.5px;">体重</span>
+      <div class="hint">补给、心情、体重、异常都可以晚上在这里补，不挡随手记账。</div>
+      <div class="wrapLabel">食欲</div>
+      <div class="chips" id="appetiteChips"></div>
+      <div class="wrapLabel">心情</div>
+      <div class="chips" id="moodChips"></div>
+      <div class="wrapLabel">补给</div>
+      <div class="chips" id="suppChips"></div>
+      <div class="wrapLabel">异常</div>
+      <textarea class="tin" id="dayNote" placeholder="呕吐、精神或其他异常，没有就空着"></textarea>
+      <div class="wrapLabel">体重</div>
+      <div class="row">
         <input class="miniIn" type="number" step="0.01" min="0" id="dayWeight">
         <span class="unit">kg</span>
       </div>
@@ -488,6 +499,7 @@ const REC_KEY='sushi_preview_records';
 const EVT_KEY='sushi_preview_events';
 const META_KEY='sushi_preview_daymeta';
 const PRO_KEY='sushi_preview_profile';
+const MOIST_KEY='sushi_preview_moisture';
 const WATER_GOAL=200;
 const DRINK_ML_PER_SEC=0.4;
 const BORN='2017-07-28', HOME='2017-10-19';
@@ -496,18 +508,25 @@ let records=JSON.parse(localStorage.getItem(REC_KEY)||'{}');
 let events=JSON.parse(localStorage.getItem(EVT_KEY)||'[]');
 let dayMeta=JSON.parse(localStorage.getItem(META_KEY)||'{}');
 let profile=Object.assign({photo:'',cycleExt:60,cycleInt:120,foodPref:'',allergy:'',history:'',vaccines:[],checkupDate:'',checkupResult:''},JSON.parse(localStorage.getItem(PRO_KEY)||'{}'));
+let moisturePref=JSON.parse(localStorage.getItem(MOIST_KEY)||'{}');
 const saveRecords=()=>localStorage.setItem(REC_KEY,JSON.stringify(records));
 const saveEvents=()=>localStorage.setItem(EVT_KEY,JSON.stringify(events));
 const saveMeta=()=>localStorage.setItem(META_KEY,JSON.stringify(dayMeta));
 const saveProfile=()=>localStorage.setItem(PRO_KEY,JSON.stringify(profile));
+const saveMoisturePref=()=>localStorage.setItem(MOIST_KEY,JSON.stringify(moisturePref));
 
 const FOOD={
-  rongmiao:{name:'蓉喵',grams:60,moisture:0.86,addedWater:20,kcalMin:36,kcalMax:48,legacy:'加水湿粮'},
-  tiao:{name:'猫条',grams:15,moisture:0.82,addedWater:0,kcalMin:9,kcalMax:12,legacy:'猫条'},
+  rongmiao:{name:'湿粮',grams:60,moisture:0.86,addedWater:20,kcalMin:36,kcalMax:48,legacy:'加水湿粮',moistEditable:true,moistHint:'默认 86%，改过之后下次还用这个数'},
+  tiao:{name:'猫条',grams:15,moisture:0.82,addedWater:0,kcalMin:9,kcalMax:12,legacy:'猫条',moistEditable:true,moistHint:'默认 82%，改过之后下次还用这个数'},
   dry:{name:'干粮',grams:20,moisture:0,addedWater:0,kcalPerGMin:3.5,kcalPerGMax:4,legacy:'干粮'},
-  e76:{name:'E76 鸡肉乌鸡汤罐',grams:65,moisture:0.92,addedWater:0,kcalMin:null,kcalMax:null,legacy:'加水汤包',moistureCap:true}
+  e76:{name:'汤包',grams:65,moisture:0.92,addedWater:0,kcalMin:null,kcalMax:null,legacy:'加水汤包',moistureCap:true,moistEditable:true,moistHint:'默认按 ≤92% 估算，改过之后下次还用这个数'}
 };
-const OLD_FOOD_ML={'加水湿粮':60,'加水汤包':56,'猫条':10,'干粮':0,'冻干':0,'蓉喵':72,'E76 鸡肉乌鸡汤罐':59.8};
+const OLD_FOOD_ML={'加水湿粮':60,'加水汤包':56,'猫条':10,'干粮':0,'冻干':0,'蓉喵':72,'湿粮':72,'汤包':59.8,'E76 鸡肉乌鸡汤罐':59.8};
+function defaultMoisture(foodKey){
+  if(moisturePref[foodKey]!=null && moisturePref[foodKey]!=='') return Number(moisturePref[foodKey]);
+  return FOOD[foodKey].moisture;
+}
+function moisturePct(foodKey){return Math.round(defaultMoisture(foodKey)*1000)/10;}
 const OLD_WATER_ML={'正常饮水':80,'饮水偏少':30,'无主动饮水':0,'哐哐喝':120};
 const OPT={
   appetite:[['食欲正常','😋'],['少量进食','🥄'],['拒食','🙅'],['暴饮暴食','🍖']],
@@ -518,12 +537,13 @@ const OPT={
 const POOP_BAD=['软便','明显毛团','水样腹泻','无排便'];
 
 function blankRec(){return{appetite:'',foods:[],foodNote:'',water:'',extraWater:0,peeCount:0,peeNote:'',poopCount:0,poopType:'',poopNote:'',supp:[],suppNote:'',mood:'',abNote:'',weight:''};}
-function foodWater(foodKey,grams,added){
+function foodWater(foodKey,grams,added,moisture){
   const f=FOOD[foodKey];
   const g=Number(grams)||f.grams;
   const add=added==null?f.addedWater:Number(added)||0;
   if(foodKey==='dry')return add;
-  return round1(g*(f.moisture||0)+add);
+  const m=moisture==null?defaultMoisture(foodKey):Number(moisture);
+  return round1(g*(m||0)+add);
 }
 function foodKcal(foodKey,grams){
   const f=FOOD[foodKey];
@@ -550,14 +570,16 @@ function daySummary(date){
   const meta=metaOn(date);
   const rec=records[date];
   if(ev.length || hasEvents(date)){
-    let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
+    let water=0,kcalMin=0,kcalMax=0,kcalKnown=false,pee=0,poop=0,drinkSec=0,drinkMl=0,fedMl=0,foods=[],notes=[],ab='',poopType='',poopNote='',peeNote='';
     ev.forEach(e=>{
       if(e.kind==='food'){
         water+=Number(e.waterMl)||0;
         if(e.kcalMin!=null){kcalMin+=e.kcalMin;kcalMax+=e.kcalMax;kcalKnown=true;}
         foods.push(e.food+(e.grams?` ${e.grams}g`:''));
       }else if(e.kind==='drink'){
-        water+=Number(e.waterMl)||0; drinkSec+=Number(e.seconds)||0;
+        water+=Number(e.waterMl)||0; drinkSec+=Number(e.seconds)||0; drinkMl+=Number(e.waterMl)||0;
+      }else if(e.kind==='fed'){
+        water+=Number(e.waterMl)||0; fedMl+=Number(e.waterMl)||0;
       }else if(e.kind==='pee'){
         pee+=Number(e.count)||0; if(e.note)peeNote+=(peeNote?'、':'')+e.note;
       }else if(e.kind==='poop'){
@@ -569,21 +591,28 @@ function daySummary(date){
     if(meta.note)notes.push(meta.note);
     return {
       source:'events', water:round1(water), kcalMin:kcalKnown?round1(kcalMin):null, kcalMax:kcalKnown?round1(kcalMax):null,
-      pee, poop, drinkSec, foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
+      pee, poop, drinkSec, drinkMl:round1(drinkMl), fedMl:round1(fedMl), foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
       weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote,
-      waterLabel: drinkSec>0?'正常饮水':'无主动饮水', extraWater: round1(ev.filter(e=>e.kind==='drink').reduce((s,e)=>s+(Number(e.waterMl)||0),0)+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
+      waterLabel: drinkSec>0?'正常饮水':'无主动饮水', extraWater: round1(drinkMl+fedMl+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
     };
   }
   if(rec){
     return {
       source:'csv', water:oldCalcWater(rec), kcalMin:null, kcalMax:null,
-      pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0,
+      pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, fedMl:Number(rec.extraWater)||0,
       foods:rec.foods||[], appetite:rec.appetite||'', mood:rec.mood||'', supp:rec.supp||[],
       weight:rec.weight||'', foodNote:rec.foodNote||'', abNote:rec.abNote||'', peeNote:rec.peeNote||'',
       poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0
     };
   }
-  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0};
+  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,fedMl:0,foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0};
+}
+function drinkSplitText(sum){
+  if(!sum || sum.source==='empty') return '还没有喝水记录';
+  if(sum.source==='csv') return `旧档案：${sum.waterLabel||'未记主动饮水'}${sum.extraWater?` · 额外 ${sum.extraWater} ml`:''}`;
+  const own=sum.drinkSec>0?`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkMl} ml`:'今天没有自己喝水';
+  const fed=sum.fedMl>0?`喂水 ${sum.fedMl} ml`:'没有喂水';
+  return `${own} ｜ ${fed}`;
 }
 function allDates(){
   const s=new Set([...Object.keys(records), ...events.map(e=>e.date), ...Object.keys(dayMeta)]);
@@ -660,12 +689,14 @@ function renderToday(){
   $('#dayKcal').textContent=kcalText(sum);
   $('#dayPee').textContent=sum.pee;
   $('#dayPoop').textContent=sum.poop;
+  $('#dayDrinkSplit').textContent=drinkSplitText(sum);
   renderEventList($('#eventList'), logDate);
   renderMetaForm();
 }
 function eventTitle(e){
   if(e.kind==='food')return `${e.food} ${e.grams} g`;
   if(e.kind==='drink')return `自己喝水 ${e.seconds} 秒`;
+  if(e.kind==='fed')return `喂水 ${e.waterMl} ml`;
   if(e.kind==='pee')return `尿了 ${e.count} 次`;
   if(e.kind==='poop')return `便便 ${e.count} 次${e.poopType?' · '+e.poopType:''}`;
   if(e.kind==='note')return e.note||'备注';
@@ -676,16 +707,18 @@ function eventMeta(e){
   if(e.kind==='food'){
     bits.push(`约 ${e.waterMl} ml 水`);
     if(e.addedWaterMl)bits.push(`加水 ${e.addedWaterMl} ml`);
+    if(e.moisturePct!=null)bits.push(`含水量 ${e.moisturePct}%`);
     if(e.kcalMin!=null)bits.push(e.kcalMin===e.kcalMax?`${e.kcalMin} kcal`:`${e.kcalMin}–${e.kcalMax} kcal`);
-    if(e.moistureCap)bits.push('水分按 ≤92% 估算');
+    if(e.moistureCap && e.moisturePct==null)bits.push('水分按 ≤92% 估算');
   }
   if(e.kind==='drink')bits.push(`约 ${e.waterMl} ml（0.4 ml/秒）`);
+  if(e.kind==='fed')bits.push('手喂，不算主动饮水');
   if(e.note && e.kind!=='note')bits.push(e.note);
   if(e.bedtime)bits.push('睡前补记');
   return bits.join(' · ');
 }
 function eventIcon(e){
-  return {food:'🍚',drink:'💧',pee:'🚽',poop:'💩',note:'📝'}[e.kind]||'🐾';
+  return {food:'🍚',drink:'💧',fed:'🥤',pee:'🚽',poop:'💩',note:'📝'}[e.kind]||'🐾';
 }
 function renderEventList(box, date){
   const list=eventsOn(date);
@@ -729,60 +762,88 @@ function openSheet(html){$('#sheet').innerHTML=html;$('#sheetMask').classList.ad
 function closeSheet(){$('#sheetMask').classList.remove('show');}
 $('#sheetMask').addEventListener('click',e=>{if(e.target.id==='sheetMask')closeSheet();});
 
-function addEvent(ev){
-  ev.id=uid();
-  ev.date=logDate;
-  ev.bedtime=bedtime;
-  events.push(ev);
+function addEvents(list){
+  list.forEach(ev=>{
+    ev.id=uid();
+    ev.date=logDate;
+    ev.bedtime=bedtime;
+    events.push(ev);
+  });
   saveEvents();
   closeSheet();
   renderToday();renderCal();renderStats();refreshCardAuto();
   toast('记下啦🐱');
 }
+function addEvent(ev){addEvents([ev]);}
 
 function openQuick(kind){
   if(kind==='rongmiao'||kind==='tiao'||kind==='dry'||kind==='e76'){
     const f=FOOD[kind];
-    const water=foodWater(kind,f.grams,f.addedWater);
+    const moist=defaultMoisture(kind);
+    const water=foodWater(kind,f.grams,f.addedWater,moist);
     const kcal=foodKcal(kind,f.grams);
+    const moistField=f.moistEditable?`<div class="row" style="margin-top:10px;"><span>含水量</span><input class="miniIn" id="foodMoist" type="number" min="0" max="100" step="0.1" value="${moisturePct(kind)}"><span class="unit">%</span></div><div class="hint">${f.moistHint}。含水量会算进这一份的水量，平时不用改。</div>`:'';
     openSheet(`<h3>${f.name}</h3>
+      ${kind==='rongmiao'?'<div class="hint">默认按一碗蓉喵：60 g，加水 20 ml。</div>':''}
       <div class="row"><span>份量</span><div class="stepper"><button data-g="-5">−</button><input id="foodGrams" type="number" min="1" value="${f.grams}"><button data-g="5">＋</button></div><span class="unit">g</span></div>
       <div class="row" style="margin-top:10px;"><span>额外加水</span><input class="miniIn" id="foodAdd" type="number" min="0" value="${f.addedWater}"><span class="unit">ml</span></div>
+      ${moistField}
       <div class="hint" id="foodPreview">约 ${water} ml 水${kcal[0]!=null?` · ${kcal[0]}–${kcal[1]} kcal`:''}${f.moistureCap?' · 水分按上限 92% 估算':''}</div>
       <input class="tin" id="foodNote" placeholder="备注（选填）">
       <div class="actions" style="margin-top:12px;"><button class="btn-sub" id="sheetCancel">取消</button><button class="btn-main" id="sheetOk">记下这一笔</button></div>`);
+    const currentMoist=()=>{
+      if(!f.moistEditable)return f.moisture||0;
+      const pct=Number($('#foodMoist').value);
+      return Number.isFinite(pct)?Math.max(0,Math.min(100,pct))/100:defaultMoisture(kind);
+    };
     const refresh=()=>{
       const g=Number($('#foodGrams').value)||f.grams;
       const add=Number($('#foodAdd').value)||0;
-      const w=foodWater(kind,g,add);
+      const w=foodWater(kind,g,add,currentMoist());
       const k=foodKcal(kind,g);
-      $('#foodPreview').textContent=`约 ${w} ml 水${k[0]!=null?` · ${k[0]}–${k[1]} kcal`:''}${f.moistureCap?' · 水分按上限 92% 估算':''}`;
+      $('#foodPreview').textContent=`约 ${w} ml 水${k[0]!=null?` · ${k[0]}–${k[1]} kcal`:''}${f.moistureCap?' · 水分按上限估算':''}`;
     };
     $$('#sheet [data-g]').forEach(b=>b.onclick=()=>{$('#foodGrams').value=Math.max(1,(Number($('#foodGrams').value)||0)+Number(b.dataset.g));refresh();});
     $('#foodGrams').oninput=refresh;$('#foodAdd').oninput=refresh;
+    if($('#foodMoist'))$('#foodMoist').oninput=refresh;
     $('#sheetCancel').onclick=closeSheet;
     $('#sheetOk').onclick=()=>{
       const grams=Number($('#foodGrams').value)||f.grams;
       const added=Number($('#foodAdd').value)||0;
+      const moisture=currentMoist();
       const k=foodKcal(kind,grams);
-      addEvent({kind:'food',food:f.name,foodKey:kind,grams,addedWaterMl:added,waterMl:foodWater(kind,grams,added),kcalMin:k[0],kcalMax:k[1],moistureCap:!!f.moistureCap,note:$('#foodNote').value.trim()});
+      if(f.moistEditable){moisturePref[kind]=moisture;saveMoisturePref();}
+      addEvent({kind:'food',food:f.name,foodKey:kind,grams,addedWaterMl:added,moisturePct:f.moistEditable?Math.round(moisture*1000)/10:null,waterMl:foodWater(kind,grams,added,moisture),kcalMin:k[0],kcalMax:k[1],moistureCap:!!f.moistureCap,note:$('#foodNote').value.trim()});
     };
     return;
   }
   if(kind==='drink'){
-    openSheet(`<h3>自己喝水</h3>
-      <div class="hint">按总时长记账就好，不用记钟点。每秒按 0.4 ml 估算。</div>
-      <div class="row" style="margin-top:10px;"><span>喝了</span><div class="stepper"><button data-s="-5">−</button><input id="drinkSec" type="number" min="1" value="10"><button data-s="5">＋</button></div><span class="unit">秒</span></div>
-      <div class="hint" id="drinkPreview">约 4 ml</div>
+    openSheet(`<h3>喝水</h3>
+      <div class="hint">两种水分开记。自己喝了才算主动饮水；喂进去的水只计入总量。</div>
+      <div class="sheetBlock">
+        <h4>自己喝水</h4>
+        <div class="hint">按总秒数记账，不用记钟点。每秒按 0.4 ml 估算。</div>
+        <div class="row" style="margin-top:10px;"><span>喝了</span><div class="stepper"><button data-s="-5">−</button><input id="drinkSec" type="number" min="0" value="0"><button data-s="5">＋</button></div><span class="unit">秒</span></div>
+        <div class="hint" id="drinkPreview">约 0 ml</div>
+      </div>
+      <div class="sheetBlock fed">
+        <h4>喂水</h4>
+        <div class="hint">手喂或另外喂进去的水，直接填 ml。</div>
+        <div class="row" style="margin-top:10px;"><span>喂了</span><input class="miniIn" id="fedMl" type="number" min="0" value="0"><span class="unit">ml</span></div>
+      </div>
       <div class="actions" style="margin-top:12px;"><button class="btn-sub" id="sheetCancel">取消</button><button class="btn-main" id="sheetOk">记下这一笔</button></div>`);
     const refresh=()=>{const s=Number($('#drinkSec').value)||0;$('#drinkPreview').textContent=`约 ${round1(s*DRINK_ML_PER_SEC)} ml`;};
-    $$('#sheet [data-s]').forEach(b=>b.onclick=()=>{$('#drinkSec').value=Math.max(1,(Number($('#drinkSec').value)||0)+Number(b.dataset.s));refresh();});
+    $$('#sheet [data-s]').forEach(b=>b.onclick=()=>{$('#drinkSec').value=Math.max(0,(Number($('#drinkSec').value)||0)+Number(b.dataset.s));refresh();});
     $('#drinkSec').oninput=refresh;
     $('#sheetCancel').onclick=closeSheet;
     $('#sheetOk').onclick=()=>{
       const seconds=Number($('#drinkSec').value)||0;
-      if(seconds<=0){toast('先写下喝了几秒吧');return;}
-      addEvent({kind:'drink',seconds,waterMl:round1(seconds*DRINK_ML_PER_SEC)});
+      const fed=Number($('#fedMl').value)||0;
+      if(seconds<=0 && fed<=0){toast('写下自己喝了几秒，或喂了多少 ml');return;}
+      const list=[];
+      if(seconds>0)list.push({kind:'drink',seconds,waterMl:round1(seconds*DRINK_ML_PER_SEC)});
+      if(fed>0)list.push({kind:'fed',waterMl:round1(fed)});
+      addEvents(list);
     };
     return;
   }
@@ -810,17 +871,6 @@ function openQuick(kind){
       addEvent({kind:'poop',count:Math.max(1,Number($('#poopN').value)||1),poopType:sel?sel.dataset.v:'',note:$('#poopNote').value.trim()});
     };
     return;
-  }
-  if(kind==='note'){
-    openSheet(`<h3>其他</h3>
-      <textarea class="tin" id="freeNote" placeholder="呕吐、精神、临时想记的事"></textarea>
-      <div class="actions" style="margin-top:12px;"><button class="btn-sub" id="sheetCancel">取消</button><button class="btn-main" id="sheetOk">记下这一笔</button></div>`);
-    $('#sheetCancel').onclick=closeSheet;
-    $('#sheetOk').onclick=()=>{
-      const note=$('#freeNote').value.trim();
-      if(!note){toast('写一句再记下吧');return;}
-      addEvent({kind:'note',note});
-    };
   }
 }
 
@@ -921,7 +971,8 @@ function renderDetail(ds){
   box.innerHTML=`<div class="detailDate">🐾 ${nice}</div>
     <div class="card"><div class="waterTotal"><div>总摄水量：<span class="num">${sum.water}</span> ml</div>
     <span class="badge ${sum.water>=WATER_GOAL?'ok':'no'}">${sum.water>=WATER_GOAL?'饮水达标✨':'目标 200 ml'}</span></div>
-    <div class="hint">尿团 ${sum.pee} · 便便 ${sum.poop} · 热量 ${kcalText(sum)}</div></div>
+    <div class="hint">尿团 ${sum.pee} · 便便 ${sum.poop} · 热量 ${kcalText(sum)}</div>
+    <div class="drinkSplit">${esc(drinkSplitText(sum))}</div></div>
     <div class="card"><h3>这一天的流水</h3><div id="calEvents"></div>
     <button class="btn-main" style="margin-top:10px;" id="btnLogThisDay">改记到这一天</button></div>`;
   renderEventList($('#calEvents'), ds);
