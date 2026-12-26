@@ -301,7 +301,6 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
 <body>
 <div id="app">
   <section id="tab-today" class="tab-page active">
-    <div class="previewBanner">这台设备上原来的记录会继续显示。新记下的内容也只存在这台设备里，不会上传到 GitHub。</div>
     <div class="board">
       <span class="deco" style="right:-4px;top:-6px;font-size:56px;">🐾</span>
       <span class="deco" style="left:8px;bottom:2px;">🐟</span>
@@ -332,7 +331,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
         <div class="cell"><div class="k">便便</div><div class="v" id="dayPoop">0</div></div>
       </div>
       <div class="drinkSplit" id="dayDrinkSplit">还没有喝水记录</div>
-      <div class="hint">饮水目标 200 ml。自己喝水按每秒 0.4 ml 估算，喂水按 ml 另记。湿粮默认一碗约 72 ml 水、36–48 kcal。</div>
+      <div class="hint">饮水目标 180 ml。自己喝水按每秒 0.4 ml 估算，喂水按 ml 另记。湿粮默认一碗约 72 ml 水、36–48 kcal。</div>
     </div>
 
     <div class="card">
@@ -407,7 +406,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
     <div class="card chartCard">
       <h3>💧 每日总摄水量</h3>
       <div id="chartWater"></div>
-      <div class="hint">虚线是 200 ml 饮水目标。点一下柱子还能看当天数值哦👆</div>
+      <div class="hint">虚线是 180 ml 饮水目标。点一下柱子还能看当天数值哦👆</div>
     </div>
     <div class="card chartCard">
       <h3>🚽 每日尿团数量</h3>
@@ -509,7 +508,7 @@ const LEGACY_PRO_KEY='sushi_profile';
 function readStore(key, fallback){
   try{return JSON.parse(localStorage.getItem(key)||fallback);}catch(e){return JSON.parse(fallback);}
 }
-const WATER_GOAL=200;
+const WATER_GOAL=180;
 const DRINK_ML_PER_SEC=0.4;
 const BORN='2017-07-28', HOME='2017-10-19';
 
@@ -724,7 +723,7 @@ function renderToday(){
   $('#dayWater').textContent=sum.water;
   const b=$('#dayWaterBadge');
   if(sum.water>=WATER_GOAL){b.textContent='饮水达标✨';b.className='badge ok';}
-  else{b.textContent='目标 200 ml';b.className='badge no';}
+  else{b.textContent='目标 180 ml';b.className='badge no';}
   $('#dayKcal').textContent=kcalText(sum);
   $('#dayPee').textContent=sum.pee;
   $('#dayPoop').textContent=sum.poop;
@@ -1093,7 +1092,7 @@ function renderDetail(ds){
   const sum=daySummary(ds);
   box.innerHTML=`<div class="detailDate">🐾 ${nice}</div>
     <div class="card"><div class="waterTotal"><div>总摄水量：<span class="num">${sum.water}</span> ml</div>
-    <span class="badge ${sum.water>=WATER_GOAL?'ok':'no'}">${sum.water>=WATER_GOAL?'饮水达标✨':'目标 200 ml'}</span></div>
+    <span class="badge ${sum.water>=WATER_GOAL?'ok':'no'}">${sum.water>=WATER_GOAL?'饮水达标✨':'目标 180 ml'}</span></div>
     <div class="hint">尿团 ${sum.pee} · 便便 ${sum.poop} · 热量 ${kcalText(sum)}</div>
     <div class="drinkSplit">${esc(drinkSplitText(sum))}</div></div>
     <div class="card"><h3>这一天的流水</h3><div id="calEvents"></div>
