@@ -344,6 +344,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
         <button class="quickBtn blue" data-quick="drink"><span class="t">💧 喝水</span><span class="s">自己喝按秒，喂水按 ml</span></button>
         <button class="quickBtn pink" data-quick="pee"><span class="t">🚽 尿了</span><span class="s">点一次加一团，也可改次数</span></button>
         <button class="quickBtn green" data-quick="poop"><span class="t">💩 便便</span><span class="s">次数和性状，选填备注</span></button>
+        <button class="quickBtn" data-quick="supp"><span class="t">💊 补给</span><span class="s">鱼油、维B、驱虫等，可多选</span></button>
       </div>
     </div>
 
@@ -354,13 +355,14 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
 
     <details class="card fold" id="wrapUp">
       <summary>🌙 这一天的收尾（选填）</summary>
-      <div class="hint">补给、心情、体重、异常都可以晚上在这里补，不挡随手记账。</div>
+      <div class="hint">心情、体重、异常可以晚上再补。补给也可以在这里改，和上面随手记的是同一份。</div>
       <div class="wrapLabel">食欲</div>
       <div class="chips" id="appetiteChips"></div>
       <div class="wrapLabel">心情</div>
       <div class="chips" id="moodChips"></div>
       <div class="wrapLabel">补给</div>
       <div class="chips" id="suppChips"></div>
+      <input class="tin" id="suppNoteWrap" placeholder="具体名称、剂量（选填）">
       <div class="wrapLabel">异常</div>
       <textarea class="tin" id="dayNote" placeholder="呕吐、精神或其他异常，没有就空着"></textarea>
       <div class="wrapLabel">体重</div>
@@ -531,7 +533,7 @@ const OLD_WATER_ML={'正常饮水':80,'饮水偏少':30,'无主动饮水':0,'哐
 const OPT={
   appetite:[['食欲正常','😋'],['少量进食','🥄'],['拒食','🙅'],['暴饮暴食','🍖']],
   poop:[['干硬成型','🪨'],['正常成型','👌'],['软便','😟'],['明显毛团','🧶'],['水样腹泻','🚨'],['无排便','⭕']],
-  supp:[['鱼油','🐟'],['益生菌','🦠'],['化毛片','🌿'],['处方药','💊'],['保健品','✨'],['体外驱虫','🛡️'],['体内驱虫','🪱']],
+  supp:[['鱼油','🐟'],['益生菌','🦠'],['化毛片','🌿'],['维B','💛'],['处方药','💊'],['保健品','✨'],['体外驱虫','🛡️'],['体内驱虫','🪱']],
   mood:[['活泼正常','😸'],['安静嗜睡','😴'],['萎靡不爱动','🙀'],['焦躁不安','😾']]
 };
 const POOP_BAD=['软便','明显毛团','水样腹泻','无排便'];
@@ -592,7 +594,7 @@ function daySummary(date){
     return {
       source:'events', water:round1(water), kcalMin:kcalKnown?round1(kcalMin):null, kcalMax:kcalKnown?round1(kcalMax):null,
       pee, poop, drinkSec, drinkMl:round1(drinkMl), fedMl:round1(fedMl), foods, appetite:meta.appetite||'', mood:meta.mood||'', supp:meta.supp||[],
-      weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote,
+      weight:meta.weight||'', foodNote:foods.join('、'), abNote:ab||meta.note||'', peeNote, poopType, poopNote, suppNote:meta.suppNote||'',
       waterLabel: drinkSec>0?'正常饮水':'无主动饮水', extraWater: round1(drinkMl+fedMl+ev.filter(e=>e.kind==='food').reduce((s,e)=>s+(Number(e.addedWaterMl)||0),0))
     };
   }
@@ -602,10 +604,10 @@ function daySummary(date){
       pee:Number(rec.peeCount)||0, poop:Number(rec.poopCount)||0, drinkSec:0, drinkMl:0, fedMl:Number(rec.extraWater)||0,
       foods:rec.foods||[], appetite:rec.appetite||'', mood:rec.mood||'', supp:rec.supp||[],
       weight:rec.weight||'', foodNote:rec.foodNote||'', abNote:rec.abNote||'', peeNote:rec.peeNote||'',
-      poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0
+      poopType:rec.poopType||'', poopNote:rec.poopNote||'', waterLabel:rec.water||'', extraWater:Number(rec.extraWater)||0, suppNote:rec.suppNote||''
     };
   }
-  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,fedMl:0,foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0};
+  return {source:'empty',water:0,kcalMin:null,kcalMax:null,pee:0,poop:0,drinkSec:0,drinkMl:0,fedMl:0,foods:[],appetite:'',mood:'',supp:[],weight:'',foodNote:'',abNote:'',peeNote:'',poopType:'',poopNote:'',waterLabel:'',extraWater:0,suppNote:''};
 }
 function drinkSplitText(sum){
   if(!sum || sum.source==='empty') return '还没有喝水记录';
@@ -700,6 +702,7 @@ function eventTitle(e){
   if(e.kind==='pee')return `尿了 ${e.count} 次`;
   if(e.kind==='poop')return `便便 ${e.count} 次${e.poopType?' · '+e.poopType:''}`;
   if(e.kind==='note')return e.note||'备注';
+  if(e.kind==='supp')return `补给 ${e.name}`;
   return e.kind;
 }
 function eventMeta(e){
@@ -713,12 +716,16 @@ function eventMeta(e){
   }
   if(e.kind==='drink')bits.push(`约 ${e.waterMl} ml（0.4 ml/秒）`);
   if(e.kind==='fed')bits.push('手喂，不算主动饮水');
-  if(e.note && e.kind!=='note')bits.push(e.note);
+  if(e.kind==='supp'){
+    const note=(dayMeta[e.date]&&dayMeta[e.date].suppNote)||e.note;
+    if(note)bits.push(note);
+  }
+  if(e.note && e.kind!=='note' && e.kind!=='supp')bits.push(e.note);
   if(e.bedtime)bits.push('睡前补记');
   return bits.join(' · ');
 }
 function eventIcon(e){
-  return {food:'🍚',drink:'💧',fed:'🥤',pee:'🚽',poop:'💩',note:'📝'}[e.kind]||'🐾';
+  return {food:'🍚',drink:'💧',fed:'🥤',pee:'🚽',poop:'💩',note:'📝',supp:'💊'}[e.kind]||'🐾';
 }
 function renderEventList(box, date){
   const list=eventsOn(date);
@@ -754,6 +761,7 @@ function renderMetaForm(){
   $('#appetiteChips').innerHTML=OPT.appetite.map(([v,e])=>`<div class="chip${m.appetite===v?' sel':''}" data-meta="appetite" data-v="${v}">${v} ${e}</div>`).join('');
   $('#moodChips').innerHTML=OPT.mood.map(([v,e])=>`<div class="chip${m.mood===v?' sel':''}" data-meta="mood" data-v="${v}">${v} ${e}</div>`).join('');
   $('#suppChips').innerHTML=OPT.supp.map(([v,e])=>`<div class="chip${(m.supp||[]).includes(v)?' sel':''}" data-meta="supp" data-v="${v}">${v} ${e}</div>`).join('');
+  if($('#suppNoteWrap') && document.activeElement!==$('#suppNoteWrap')) $('#suppNoteWrap').value=m.suppNote||'';
   $('#dayNote').value=m.note||'';
   $('#dayWeight').value=m.weight||'';
 }
@@ -775,6 +783,19 @@ function addEvents(list){
   toast('记下啦🐱');
 }
 function addEvent(ev){addEvents([ev]);}
+function setDaySupp(date, names, {bedtimeFlag=bedtime}={}){
+  const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''}, dayMeta[date]||{});
+  m.supp=[...names];
+  dayMeta[date]=m;
+  saveMeta();
+  const old=events.filter(e=>e.date===date && e.kind==='supp');
+  events=events.filter(e=>!(e.date===date && e.kind==='supp'));
+  names.forEach(name=>{
+    const prev=old.find(e=>e.name===name);
+    events.push(prev || {id:uid(), date, bedtime:bedtimeFlag, kind:'supp', name, note:(dayMeta[date]&&dayMeta[date].suppNote)||''});
+  });
+  saveEvents();
+}
 
 function openQuick(kind){
   if(kind==='rongmiao'||kind==='tiao'||kind==='dry'||kind==='e76'){
@@ -829,7 +850,8 @@ function openQuick(kind){
       <div class="sheetBlock fed">
         <h4>喂水</h4>
         <div class="hint">手喂或另外喂进去的水，直接填 ml。</div>
-        <div class="row" style="margin-top:10px;"><span>喂了</span><input class="miniIn" id="fedMl" type="number" min="0" value="0"><span class="unit">ml</span></div>
+        <div class="hint">默认 10 ml。这次没喂就改成 0。</div>
+        <div class="row" style="margin-top:10px;"><span>喂了</span><input class="miniIn" id="fedMl" type="number" min="0" value="10"><span class="unit">ml</span></div>
       </div>
       <div class="actions" style="margin-top:12px;"><button class="btn-sub" id="sheetCancel">取消</button><button class="btn-main" id="sheetOk">记下这一笔</button></div>`);
     const refresh=()=>{const s=Number($('#drinkSec').value)||0;$('#drinkPreview').textContent=`约 ${round1(s*DRINK_ML_PER_SEC)} ml`;};
@@ -872,6 +894,33 @@ function openQuick(kind){
     };
     return;
   }
+  if(kind==='supp'){
+    const current=metaOn(logDate).supp||[];
+    const currentNote=metaOn(logDate).suppNote||'';
+    openSheet(`<h3>补给</h3>
+      <div class="hint">可多选。这里记下的补给，晚上收尾里也会显示同一份。</div>
+      <div class="chips" id="suppQuickChips" style="margin-top:10px;">${OPT.supp.map(([v,e])=>`<div class="chip${current.includes(v)?' sel':''}" data-v="${v}">${v} ${e}</div>`).join('')}</div>
+      <input class="tin" id="suppNote" placeholder="具体名称、剂量（选填）" value="${esc(currentNote)}">
+      <div class="actions" style="margin-top:12px;"><button class="btn-sub" id="sheetCancel">取消</button><button class="btn-main" id="sheetOk">记下这一笔</button></div>`);
+    $('#suppQuickChips').onclick=e=>{
+      const c=e.target.closest('.chip');if(!c)return;
+      c.classList.toggle('sel');
+    };
+    $('#sheetCancel').onclick=closeSheet;
+    $('#sheetOk').onclick=()=>{
+      const names=$$('#suppQuickChips .chip.sel').map(c=>c.dataset.v);
+      const note=$('#suppNote').value.trim();
+      const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''}, dayMeta[logDate]||{});
+      m.suppNote=note;
+      dayMeta[logDate]=m; saveMeta();
+      setDaySupp(logDate, names);
+      events.filter(e=>e.date===logDate && e.kind==='supp').forEach(e=>{e.note=note;});
+      saveEvents();
+      closeSheet();
+      renderToday();renderCal();renderStats();refreshCardAuto();
+      toast(names.length?'补给记好啦💊':'这一天的补给已清空');
+    };
+  }
 }
 
 document.addEventListener('click',e=>{
@@ -879,8 +928,14 @@ document.addEventListener('click',e=>{
   if(q)openQuick(q.dataset.quick);
   const del=e.target.closest('[data-del]');
   if(del){
+    const gone=events.find(x=>x.id===del.dataset.del);
     events=events.filter(x=>x.id!==del.dataset.del);
-    saveEvents();renderToday();renderCal();renderStats();
+    saveEvents();
+    if(gone && gone.kind==='supp'){
+      const left=events.filter(e=>e.date===gone.date && e.kind==='supp').map(e=>e.name);
+      setDaySupp(gone.date, left, {bedtimeFlag:false});
+    }
+    renderToday();renderCal();renderStats();refreshCardAuto();
     toast('这一笔拿掉了');
   }
 });
@@ -901,14 +956,26 @@ $('#suppChips').addEventListener('click',e=>{
   const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''},dayMeta[logDate]||{});
   const set=new Set(m.supp||[]);
   if(set.has(c.dataset.v))set.delete(c.dataset.v);else set.add(c.dataset.v);
-  m.supp=[...set]; dayMeta[logDate]=m; saveMeta(); renderMetaForm(); renderAlerts(); refreshCardAuto();
+  setDaySupp(logDate, [...set]);
+  renderToday(); renderAlerts(); refreshCardAuto();
+});
+$('#suppNoteWrap').addEventListener('change',()=>{
+  const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''},dayMeta[logDate]||{});
+  m.suppNote=$('#suppNoteWrap').value.trim();
+  dayMeta[logDate]=m; saveMeta();
+  events.filter(e=>e.date===logDate && e.kind==='supp').forEach(e=>{e.note=m.suppNote;});
+  saveEvents();
 });
 $('#btnSaveMeta').addEventListener('click',()=>{
   const m=Object.assign({appetite:'',mood:'',supp:[],note:'',weight:''},dayMeta[logDate]||{});
   m.note=$('#dayNote').value.trim();
+  m.suppNote=$('#suppNoteWrap').value.trim();
   const w=$('#dayWeight').value.trim();
   m.weight=w?Number(w):'';
-  dayMeta[logDate]=m; saveMeta(); renderToday(); renderCal(); renderStats(); refreshCardAuto();
+  dayMeta[logDate]=m; saveMeta();
+  events.filter(e=>e.date===logDate && e.kind==='supp').forEach(e=>{e.note=m.suppNote;});
+  saveEvents();
+  renderToday(); renderCal(); renderStats(); refreshCardAuto();
   toast('收尾记好啦');
 });
 
@@ -1172,7 +1239,7 @@ function exportRow(d){
     const legacy=(FOOD[e.foodKey]||{}).legacy || e.food;
     if(!foods.includes(legacy))foods.push(legacy);
   });
-  return [d,sum.appetite,foods.join('|'),sum.foodNote,sum.waterLabel,sum.extraWater,sum.water,sum.pee,sum.peeNote,sum.poop,sum.poopType,sum.poopNote,(sum.supp||[]).join('|'),'',sum.mood,sum.abNote,sum.weight];
+  return [d,sum.appetite,foods.join('|'),sum.foodNote,sum.waterLabel,sum.extraWater,sum.water,sum.pee,sum.peeNote,sum.poop,sum.poopType,sum.poopNote,(sum.supp||[]).join('|'),sum.suppNote||'',sum.mood,sum.abNote,sum.weight];
 }
 $('#btnExport').addEventListener('click',()=>{
   const rows=[CSV_HEAD.join(',')];
