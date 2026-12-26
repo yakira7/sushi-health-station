@@ -135,21 +135,17 @@ textarea.tin{resize:none;min-height:64px;}
 }
 .switch.on{background:var(--pink);border-color:var(--pink-deep);color:#B05A76;font-weight:700;}
 
-.quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.quickGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 .quickBtn{
-  min-height:72px;border:none;border-radius:16px;padding:12px 10px;cursor:pointer;
-  font-family:inherit;text-align:left;background:var(--orange-light);color:#8A5A3B;
-  box-shadow:var(--shadow);
+  min-height:58px;border:none;border-radius:14px;padding:10px 3px;cursor:pointer;
+  font-family:inherit;text-align:center;background:var(--orange-light);color:#8A5A3B;
+  box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
 }
 .quickBtn:active{transform:scale(.96);}
-.quickBtn .t{display:block;font-size:15px;font-weight:800;}
-.quickBtn .s{display:block;font-size:11.5px;color:#A5765A;margin-top:4px;line-height:1.4;}
+.quickBtn .t{display:block;font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap;}
 .quickBtn.blue{background:#E3F2FB;color:#3E6E8C;}
-.quickBtn.blue .s{color:#5A87A3;}
 .quickBtn.pink{background:var(--pink);color:#B05A76;}
-.quickBtn.pink .s{color:#C46A8A;}
 .quickBtn.green{background:var(--green);color:#3E8A48;}
-.quickBtn.green .s{color:#5A9A62;}
 
 .eventItem{
   display:flex;gap:10px;align-items:flex-start;padding:11px 0;
@@ -331,21 +327,20 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
         <div class="cell"><div class="k">便便</div><div class="v" id="dayPoop">0</div></div>
       </div>
       <div class="drinkSplit" id="dayDrinkSplit">还没有喝水记录</div>
-      <div class="hint">饮水目标 180 ml。自己喝水按每秒 0.4 ml 估算，喂水按 ml 另记。湿粮默认一碗约 72 ml 水、36–48 kcal。</div>
     </div>
 
     <div class="card">
       <span class="deco" style="right:4px;bottom:2px;">✍️</span>
       <h3>随手记一笔</h3>
       <div class="quickGrid">
-        <button class="quickBtn" data-quick="rongmiao"><span class="t">🍚 湿粮</span><span class="s">默认 60 g · 加水 20 ml · 约 72 ml 水</span></button>
-        <button class="quickBtn" data-quick="dry"><span class="t">🥣 干粮</span><span class="s">默认 20 g · 约 3.5–4 kcal/g</span></button>
-        <button class="quickBtn" data-quick="tiao"><span class="t">🍡 猫条</span><span class="s">15 g · 约 12 ml 水 · 9–12 kcal</span></button>
-        <button class="quickBtn" data-quick="e76"><span class="t">🥫 汤包</span><span class="s">65 g · 水分 ≤92% · 偶尔吃</span></button>
-        <button class="quickBtn blue" data-quick="drink"><span class="t">💧 喝水</span><span class="s">自己喝按秒，喂水按 ml</span></button>
-        <button class="quickBtn pink" data-quick="pee"><span class="t">🚽 嘘嘘</span><span class="s">点一次加一团，也可改次数</span></button>
-        <button class="quickBtn green" data-quick="poop"><span class="t">💩 便便</span><span class="s">次数和性状，选填备注</span></button>
-        <button class="quickBtn" data-quick="supp"><span class="t">💊 补给</span><span class="s">鱼油、维B、驱虫等，可多选</span></button>
+        <button class="quickBtn" data-quick="rongmiao"><span class="t">🍚 湿粮</span></button>
+        <button class="quickBtn" data-quick="dry"><span class="t">🥣 干粮</span></button>
+        <button class="quickBtn" data-quick="tiao"><span class="t">🍡 猫条</span></button>
+        <button class="quickBtn" data-quick="e76"><span class="t">🥫 汤包</span></button>
+        <button class="quickBtn blue" data-quick="drink"><span class="t">💧 喝水</span></button>
+        <button class="quickBtn pink" data-quick="pee"><span class="t">🚽 嘘嘘</span></button>
+        <button class="quickBtn green" data-quick="poop"><span class="t">💩 便便</span></button>
+        <button class="quickBtn" data-quick="supp"><span class="t">💊 补给</span></button>
       </div>
     </div>
 
@@ -733,7 +728,12 @@ function renderToday(){
 }
 function eventTitle(e){
   if(e.kind==='food')return `${e.food} ${e.grams} g`;
-  if(e.kind==='drink')return e.preset==='无主动饮水'?'无主动饮水':`自己喝水 ${e.waterMl} ml`;
+  if(e.kind==='drink'){
+    if(e.preset==='无主动饮水')return '无主动饮水';
+    const sec=Number(e.seconds)||0;
+    if(sec>0 && !e.preset)return `自己喝水 ${e.waterMl} ml · ${sec} 秒`;
+    return `自己喝水 ${e.waterMl} ml`;
+  }
   if(e.kind==='fed')return `喂水 ${e.waterMl} ml`;
   if(e.kind==='pee')return `嘘嘘 ${e.count} 次`;
   if(e.kind==='poop')return `便便 ${e.count} 次${e.poopType?' · '+e.poopType:''}`;
