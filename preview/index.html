@@ -618,9 +618,7 @@ function drinkSplitText(sum){
   if(!sum || sum.source==='empty') return '还没有喝水记录';
   if(sum.source==='csv') return `旧档案：${sum.waterLabel||'未记主动饮水'}${sum.extraWater?` · 额外 ${sum.extraWater} ml`:''}`;
   let own='今天没有自己喝水';
-  if(sum.drinkSec>0 && sum.drinkPresetMl>0) own=`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkSecMl} ml，选项约 ${sum.drinkPresetMl} ml`;
-  else if(sum.drinkMl>0 && sum.drinkSec>0) own=`自己喝水 ${sum.drinkSec} 秒 · 约 ${sum.drinkMl} ml`;
-  else if(sum.drinkMl>0) own=`自己喝水 约 ${sum.drinkMl} ml${sum.waterLabel&&sum.waterLabel!=='正常饮水'?' · '+sum.waterLabel:''}`;
+  if(sum.drinkMl>0) own=`自己喝水 ${sum.drinkMl} ml`;
   else if((sum.drinkPresets||[]).includes('无主动饮水')) own='今天没有自己喝水';
   const fed=sum.fedMl>0?`喂水 ${sum.fedMl} ml`:'没有喂水';
   return `${own} ｜ ${fed}`;
@@ -706,7 +704,7 @@ function renderToday(){
 }
 function eventTitle(e){
   if(e.kind==='food')return `${e.food} ${e.grams} g`;
-  if(e.kind==='drink')return e.preset? (e.preset==='无主动饮水'?'无主动饮水':`自己喝水 ${e.preset}`) : `自己喝水 ${e.seconds} 秒`;
+  if(e.kind==='drink')return e.preset==='无主动饮水'?'无主动饮水':`自己喝水 ${e.waterMl} ml`;
   if(e.kind==='fed')return `喂水 ${e.waterMl} ml`;
   if(e.kind==='pee')return `嘘嘘 ${e.count} 次`;
   if(e.kind==='poop')return `便便 ${e.count} 次${e.poopType?' · '+e.poopType:''}`;
@@ -723,8 +721,7 @@ function eventMeta(e){
     if(e.kcalMin!=null)bits.push(e.kcalMin===e.kcalMax?`${e.kcalMin} kcal`:`${e.kcalMin}–${e.kcalMax} kcal`);
     if(e.moistureCap && e.moisturePct==null)bits.push('水分按 ≤92% 估算');
   }
-  if(e.kind==='drink' && e.preset)bits.push(e.waterMl>0?`约 ${e.waterMl} ml（按选项估算）`:'不算主动饮水，也不加水');
-  else if(e.kind==='drink')bits.push(`约 ${e.waterMl} ml（0.4 ml/秒）`);
+  if(e.kind==='drink' && e.preset==='无主动饮水')bits.push('不算主动饮水，也不加水');
   if(e.kind==='fed')bits.push('手喂，不算主动饮水');
   if(e.kind==='supp'){
     const note=(dayMeta[e.date]&&dayMeta[e.date].suppNote)||e.note;
