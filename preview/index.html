@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Sushi情报站 · 改版预览 🍣</title>
+<title>Sushi情报站 🍣</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-title" content="Sushi预览">
+<meta name="apple-mobile-web-app-title" content="Sushi情报站">
 <style>
 :root{
   --orange:#F9A66C; --orange-deep:#F08A3C; --orange-light:#FFE8D6;
@@ -301,7 +301,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
 <body>
 <div id="app">
   <section id="tab-today" class="tab-page active">
-    <div class="previewBanner">这是改版预览，方便先试用。线上原版没有改。记录只存在这台设备的浏览器里，不会同步到 GitHub。</div>
+    <div class="previewBanner">这台设备上原来的记录会继续显示。新记下的内容也只存在这台设备里，不会上传到 GitHub。</div>
     <div class="board">
       <span class="deco" style="right:-4px;top:-6px;font-size:56px;">🐾</span>
       <span class="deco" style="left:8px;bottom:2px;">🐟</span>
@@ -463,7 +463,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
         <button class="exp" id="btnExport">📤 导出 17 列 CSV</button>
         <button class="imp" id="btnImport">📥 导入 CSV 恢复</button>
       </div>
-      <button class="addBtn" id="btnLoadHistory" style="margin-top:10px;">载入仓库里的历史档案（仅本机预览）</button>
+      <button class="addBtn" id="btnLoadHistory" style="margin-top:10px;">载入仓库里的历史档案</button>
       <input type="file" id="csvFile" accept=".csv" hidden>
       <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:#9a8c7e;margin-top:8px;cursor:pointer;"><input type="checkbox" id="importClear" style="width:16px;height:16px;accent-color:#F9A66C;cursor:pointer;"> 导入前先清空旧数据（覆盖式导入）</label>
       <div class="hint">兼容原来的 17 列 CSV。预览数据存在本机，键名和原版分开。体重曲线、每周称重提醒还没做进这一版。</div>
@@ -504,15 +504,21 @@ const EVT_KEY='sushi_preview_events';
 const META_KEY='sushi_preview_daymeta';
 const PRO_KEY='sushi_preview_profile';
 const MOIST_KEY='sushi_preview_moisture';
+const LEGACY_REC_KEY='sushi_records';
+const LEGACY_PRO_KEY='sushi_profile';
+function readStore(key, fallback){
+  try{return JSON.parse(localStorage.getItem(key)||fallback);}catch(e){return JSON.parse(fallback);}
+}
 const WATER_GOAL=200;
 const DRINK_ML_PER_SEC=0.4;
 const BORN='2017-07-28', HOME='2017-10-19';
 
-let records=JSON.parse(localStorage.getItem(REC_KEY)||'{}');
-let events=JSON.parse(localStorage.getItem(EVT_KEY)||'[]');
-let dayMeta=JSON.parse(localStorage.getItem(META_KEY)||'{}');
-let profile=Object.assign({photo:'',cycleExt:60,cycleInt:120,foodPref:'',allergy:'',history:'',vaccines:[],checkupDate:'',checkupResult:''},JSON.parse(localStorage.getItem(PRO_KEY)||'{}'));
-let moisturePref=JSON.parse(localStorage.getItem(MOIST_KEY)||'{}');
+let legacyRecords=readStore(LEGACY_REC_KEY,'{}');
+let records=Object.assign({}, legacyRecords, readStore(REC_KEY,'{}'));
+let events=readStore(EVT_KEY,'[]');
+let dayMeta=readStore(META_KEY,'{}');
+let profile=Object.assign({photo:'',cycleExt:60,cycleInt:120,foodPref:'',allergy:'',history:'',vaccines:[],checkupDate:'',checkupResult:''}, readStore(LEGACY_PRO_KEY,'{}'), readStore(PRO_KEY,'{}'));
+let moisturePref=readStore(MOIST_KEY,'{}');
 const saveRecords=()=>localStorage.setItem(REC_KEY,JSON.stringify(records));
 const saveEvents=()=>localStorage.setItem(EVT_KEY,JSON.stringify(events));
 const saveMeta=()=>localStorage.setItem(META_KEY,JSON.stringify(dayMeta));
@@ -1378,9 +1384,13 @@ $('#csvFile').addEventListener('change',e=>{
 });
 $('#btnLoadHistory').addEventListener('click',async()=>{
   try{
-    const res=await fetch('../Sushi健康档案_20260812.csv');
-    if(!res.ok)throw new Error('no');
-    const n=importCSVText(await res.text(), false);
+    let text='';
+    for(const url of ['Sushi健康档案_20260812.csv','../Sushi健康档案_20260812.csv']){
+      const res=await fetch(url);
+      if(res.ok){text=await res.text();break;}
+    }
+    if(!text)throw new Error('no');
+    const n=importCSVText(text, false);
     toast(`历史档案接回 ${n} 天，只存在这台设备`);
   }catch(err){
     toast('请用导入按钮选择那份 17 列 CSV');
