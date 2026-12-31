@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="paper">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Sushi情报站 🍣</title>
 <link rel="icon" href="icon.png">
@@ -436,18 +436,23 @@ html[data-theme="paper"] #tab-calendar .eventItem .meta{color:#9A8778;}
 html[data-theme="paper"] #tab-calendar .eventItem .del{background:transparent;border:1px solid #E6D8CB;color:#9A8778;}
 
 
-.themeBar{display:flex;justify-content:flex-end;padding:10px 14px 0;max-width:520px;margin:0 auto;}
-#themeSwitch{border:1px solid #E6D8CB;background:#FFFCF8;color:#4A3B32;border-radius:999px;padding:6px 12px;font-size:12px;font-family:inherit;cursor:pointer;}
+.themeBar{display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 0;max-width:520px;margin:0 auto;}
+#themeSwitch{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  height:30px;padding:6px 12px;border:1px solid #E6D8CB;border-radius:999px;
+  background:#FFFCF8;color:#4A3B32;font-size:12px;font-weight:400;line-height:1;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  white-space:nowrap;cursor:pointer;
+}
 html[data-theme="live"] .theme-paper{display:none !important;}
 html[data-theme="paper"] .theme-live{display:none !important;}
 html[data-theme="live"] #themeSwitch{border-color:#F3E2D3;background:#FFFDFA;color:#5C4A3D;}
 
 
 html[data-theme="paper"] #tab-today .quickBtn .theme-paper{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
-html[data-theme="paper"] .themeBar #themeSwitch{font-family:"Noto Serif CJK SC","Songti SC",serif;}
 
 
-html[data-theme="live"] #tab-today .board .sub{margin-top:47.4px;}
+html[data-theme="live"] #tab-today .board .sub{margin-top:49.4px;}
 /* 暖纸手账：健康图鉴 */
 html[data-theme="paper"] body:has(#tab-stats.active){background:#FBF6EF;color:#4A3B32;}
 html[data-theme="paper"] #tab-stats{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px 100px;}
