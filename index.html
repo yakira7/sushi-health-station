@@ -30,19 +30,19 @@ body{
   overscroll-behavior-y:none;
 }
 #app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;}
-.tab-page{display:none;padding:14px 14px 96px;animation:pageIn .28s ease;}
+.tab-page{display:none;padding:14px 14px calc(96px + env(safe-area-inset-bottom, 0px));animation:pageIn .28s ease;}
 .tab-page.active{display:block;}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 
 #tabbar{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:520px;height:74px;z-index:50;
+  width:100%;max-width:520px;height:calc(74px + env(safe-area-inset-bottom, 0px));z-index:50;
   background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
-  border-top:1.5px solid #FFE3CC;display:flex;
-  padding-bottom:env(safe-area-inset-bottom);
+  border-top:1.5px solid #FFE3CC;display:flex;align-items:flex-start;
+  padding-bottom:env(safe-area-inset-bottom, 0px);
 }
 #tabbar button{
-  flex:1;border:none;background:none;font-family:inherit;cursor:pointer;
+  flex:1;height:74px;border:none;background:none;font-family:inherit;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   color:var(--text-light);font-size:11.5px;transition:transform .15s;
 }
@@ -300,7 +300,7 @@ h2.pageTitle{font-size:20px;font-weight:900;margin:4px 2px 14px;display:flex;ali
 /* 暖纸手账：仅今日喵况、记录弹层和底部导航 */
 html[data-theme="paper"] body:has(#tab-today.active){background:#FBF6EF;color:#4A3B32;}
 html[data-theme="paper"] #tab-today,html[data-theme="paper"] #sheet{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;}
-html[data-theme="paper"] #tab-today{padding:28px 18px 100px;}
+html[data-theme="paper"] #tab-today{padding:28px 18px calc(100px + env(safe-area-inset-bottom, 0px));}
 html[data-theme="paper"] #tab-today button,html[data-theme="paper"] #tab-today input,html[data-theme="paper"] #tab-today textarea,html[data-theme="paper"] #sheet button,html[data-theme="paper"] #sheet input,html[data-theme="paper"] #sheet textarea,html[data-theme="paper"] #tabbar button{
   font-family:"Noto Serif CJK SC","Songti SC",serif;
 }
@@ -393,7 +393,7 @@ html[data-theme="paper"] body:has(#tab-today.active) #toast{background:rgba(74,5
 
 /* 暖纸手账：爪印日历 */
 html[data-theme="paper"] body:has(#tab-calendar.active){background:#FBF6EF;color:#4A3B32;}
-html[data-theme="paper"] #tab-calendar{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px 100px;}
+html[data-theme="paper"] #tab-calendar{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px calc(100px + env(safe-area-inset-bottom, 0px));}
 html[data-theme="paper"] #tab-calendar button{font-family:"Noto Serif CJK SC","Songti SC",serif;}
 html[data-theme="paper"] #tab-calendar h2.pageTitle{font-size:20px;font-weight:600;margin:2px 2px 16px;color:#4A3B32;letter-spacing:.04em;gap:8px;}
 html[data-theme="paper"] #tab-calendar h2.pageTitle .wp-icon{--wp-size:32px;}
@@ -436,7 +436,7 @@ html[data-theme="paper"] #tab-calendar .eventItem .meta{color:#9A8778;}
 html[data-theme="paper"] #tab-calendar .eventItem .del{background:transparent;border:1px solid #E6D8CB;color:#9A8778;}
 
 
-.themeBar{display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 0;max-width:520px;margin:0 auto;}
+.themeBar{display:flex;justify-content:flex-end;padding:max(40px, calc(20px + env(safe-area-inset-top, 0px))) 14px 0;max-width:520px;margin:0 auto;}
 #themeSwitch{
   box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   height:30px;padding:6px 12px;border:1px solid #E6D8CB;border-radius:999px;
@@ -455,7 +455,7 @@ html[data-theme="paper"] #tab-today .quickBtn .theme-paper{display:flex;flex-dir
 html[data-theme="live"] #tab-today .board .sub{margin-top:49.4px;}
 /* 暖纸手账：健康图鉴 */
 html[data-theme="paper"] body:has(#tab-stats.active){background:#FBF6EF;color:#4A3B32;}
-html[data-theme="paper"] #tab-stats{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px 100px;}
+html[data-theme="paper"] #tab-stats{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px calc(100px + env(safe-area-inset-bottom, 0px));}
 html[data-theme="paper"] #tab-stats .chip{font-family:"Noto Serif CJK SC","Songti SC",serif;border:1px solid #E6D8CB;background:#FFFCF8;color:#4A3B32;}
 html[data-theme="paper"] #tab-stats .chip.sel{background:#F1E5D9;border-color:#B56A4E;color:#9D543B;font-weight:600;box-shadow:none;}
 html[data-theme="paper"] #tab-stats h2.pageTitle{font-size:20px;font-weight:600;margin:2px 2px 16px;color:#4A3B32;letter-spacing:.04em;gap:8px;}
@@ -482,7 +482,7 @@ html[data-theme="paper"] #tab-stats .noRec{color:#9A8778;font-size:12.5px;paddin
 html[data-theme="live"] #tab-stats h2.pageTitle,html[data-theme="live"] #tab-stats .card h3{gap:0;}
 /* 暖纸手账：Sushi小卡 */
 html[data-theme="paper"] body:has(#tab-card.active){background:#FBF6EF;color:#4A3B32;}
-html[data-theme="paper"] #tab-card{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px 100px;}
+html[data-theme="paper"] #tab-card{font-family:"Noto Serif CJK SC","Songti SC",serif;color:#4A3B32;padding:28px 18px calc(100px + env(safe-area-inset-bottom, 0px));}
 html[data-theme="paper"] #tab-card button,html[data-theme="paper"] #tab-card input{font-family:"Noto Serif CJK SC","Songti SC",serif;}
 html[data-theme="paper"] #tab-card h2.pc-title{display:flex;font-size:20px;font-weight:600;margin:2px 2px 16px;color:#4A3B32;letter-spacing:.04em;gap:8px;}
 html[data-theme="paper"] #tab-card .pc-title .pc-icon{--wp-size:32px;}
